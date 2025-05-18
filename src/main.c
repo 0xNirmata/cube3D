@@ -2,8 +2,9 @@
 
 int	main(int argc, char **argv)
 {
-	(void)argc;
-	(void)argv;
-	cube3D();
+	// cube3D();
+	t_parsing data;
+
+	verify_parsing(argc, argv, &data);
 	return (0);
 }

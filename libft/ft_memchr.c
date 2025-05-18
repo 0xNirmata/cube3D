@@ -1,12 +1,18 @@
 #include "libft.h"
 
-void	*ft_memchr(const void *s, int c, size_t n)
+// Finds the first occurrence of a character in a memory area.
+void	*ft_memchr(const void *memoryBlock, int searchedChar, size_t size)
 {
-	while (n--)
+	unsigned char	*s1;
+	unsigned char	c;
+
+	s1 = (unsigned char *)memoryBlock;
+	c = (unsigned char)searchedChar;
+	while (size-- > 0)
 	{
-		if (*(unsigned char *)s == (unsigned char)c)
-			return ((void *)s);
-		s++;
+		if (*s1 == c)
+			return (s1);
+		s1++;
 	}
 	return (NULL);
 }

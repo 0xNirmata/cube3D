@@ -1,24 +1,21 @@
 #include "libft.h"
 
-void	*ft_memmove(void *dest, const void *src, size_t n)
+// Moves memory safely, handling overlaps.
+void	*ft_memmove(void *destination, const void *source, size_t size)
 {
-	size_t	i;
+	char		*dest;
+	const char	*src;
 
-	i = 0;
-	if (!dest && !src)
+	if (!destination && !source)
 		return (NULL);
+	dest = destination;
+	src = source;
 	if (dest > src)
 	{
-		while (n--)
-			*(unsigned char *)(dest + n) = *(unsigned char *)(src + n);
+		while (size--)
+			dest[size] = src[size];
 	}
 	else
-	{
-		while (i < n)
-		{
-			*(unsigned char *)(dest + i) = *(unsigned char *)(src + i);
-			i++;
-		}
-	}
-	return (dest);
+		ft_memcpy(dest, src, size);
+	return (destination);
 }

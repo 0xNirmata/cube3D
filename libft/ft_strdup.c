@@ -1,12 +1,20 @@
 #include "libft.h"
 
-char	*ft_strdup(const char *s)
+// Duplicates a string.
+char	*ft_strdup(const char *src)
 {
-	char	*sub;
+	char	*dup;
+	size_t	i;
 
-	sub = (char *)malloc((ft_strlen(s) + 1) * sizeof(char));
-	if (!sub)
-		return (sub);
-	ft_strlcpy(sub, s, ft_strlen(s) + 1);
-	return (sub);
+	dup = (char *)malloc((ft_strlen(src) + 1) * (sizeof(char)));
+	if (!dup)
+		return (0);
+	i = 0;
+	while (src[i])
+	{
+		dup[i] = src[i];
+		i++;
+	}
+	dup[i] = '\0';
+	return (dup);
 }

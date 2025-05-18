@@ -1,8 +1,7 @@
-#include "libft.h"
-
+// Checks if the character is alphabetic.
 int	ft_isalpha(int c)
 {
 	if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
-		return (1);
+		return (c);
 	return (0);
 }

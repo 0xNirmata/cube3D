@@ -1,8 +1,9 @@
 #include "libft.h"
 
-int	ft_toupper(int c)
+// Converts a string to uppercase.
+int	ft_toupper(int character)
 {
-	if (c >= 'a' && c <= 'z')
-		return (c - 32);
-	return (c);
+	if (character >= 97 && character <= 122)
+		return ((unsigned char)(character - 32));
+	return (character);
 }

@@ -1,12 +1,42 @@
 #ifndef CUBE3D_H
 # define CUBE3D_H
 
-/* #include "libft.h" */
 /* #include "mlx.h" */
 
-#include <stdio.h>
+/* COLOR */
+# define RED "\033[0;31m"
+# define WHITE "\x1B[37m"
+# define BLACK "\033[0;30m"
+# define GREEN "\033[0;32m"
+# define MAGENTA "\033[0;35m"
+# define CYAN "\033[0;36m"
+# define RESET "\033[0m"
+# define BRED "\033[1;31m"
+
+# include "libft.h"
+# include <errno.h>
+# include <fcntl.h>
+# include <stdio.h>
+/* MAPS CONST */
+# define PLAYER 2
+# define WALL_END 3
+/*STRUCT*/
+typedef struct s_parsing
+{
+	char	**map;
+	char	*spawn_orientation;
+	char	*NO;
+	char	*SO;
+	char	*WE;
+	char	*EA;
+	char	*C;
+	char	*F;
+}			t_parsing;
 
 /************** CUBE3D **************/
-int cube3D(void);
+int			cube3D(void);
 
+/*PARSING*/
+int			verify_parsing(int argc, char **argv, t_parsing *data);
+int			fill_datas(t_parsing *data, int file);
 #endif

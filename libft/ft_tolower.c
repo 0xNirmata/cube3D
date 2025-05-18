@@ -1,8 +1,9 @@
 #include "libft.h"
 
-int	ft_tolower(int c)
+// Converts a string to lowercase.
+int	ft_tolower(int character)
 {
-	if (c >= 'A' && c <= 'Z')
-		return (c + 32);
-	return (c);
+	if (character >= 65 && character <= 90)
+		return ((unsigned char)(character + 32));
+	return (character);
 }
