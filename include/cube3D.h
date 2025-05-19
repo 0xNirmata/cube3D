@@ -31,6 +31,7 @@ typedef struct s_parsing
 	char	*EA;
 	char	*C;
 	char	*F;
+	t_list	*list;
 }			t_parsing;
 
 /************** CUBE3D **************/
@@ -43,4 +44,10 @@ int			is_str_num(char *str);
 int			tab_size(char **tab);
 int			is_valid_color_tab(char **tab);
 int			check_datas(t_parsing *data);
+int			check_textures_orientation(t_parsing *data, char *line,
+				int *data_infos);
+/*FREE*/
+char		**ft_freetab(char **tab, int is_malloc);
+void		free_parsing(t_parsing *data);
+
 #endif

@@ -2,7 +2,8 @@
 
 void	print_datas(t_parsing *data)
 {
-	int i;
+	int	i;
+
 	printf("NO -> %s", data->NO);
 	printf("SO -> %s", data->SO);
 	printf("EA -> %s", data->EA);
