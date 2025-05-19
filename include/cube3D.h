@@ -11,8 +11,8 @@
 # include <unistd.h>
 
 # define W_NAME "cube3D"
-# define W_HEIGHT 640
-# define W_WIDTH 480
+# define W_WIDTH 1080
+# define W_HEIGHT 720
 
 //? KEYS
 # define K_Q 113
@@ -28,20 +28,33 @@
 # define K_RIGHT 65363
 # define K_LEFT 65361
 
+typedef struct s_parsing
+{
+	char		**map;
+	char		*spawn_orientation;
+	char		*no;
+	char		*so;
+	char		*we;
+	char		*ea;
+	char		*c;
+	char		*f;
+}				t_parsing;
+
 typedef struct s_mlx
 {
-	void	*mlx;
-	void	*win;
-}			t_mlx;
+	void		*mlx;
+	void		*win;
+	t_parsing	*p;
+}				t_mlx;
 
 /** WINDOW */
-void		init_window(t_mlx *vars);
+void			init_window(t_mlx *vars);
 
 /** INPUTS */
-int			input_handling(int keycode, t_mlx *vars);
+int				input_handling(int keycode, t_mlx *vars);
 
 /** EXIT */
-int			exit_game(t_mlx *vars);
-int			exit_code(int code, t_mlx *vars);
+int				exit_game(t_mlx *vars);
+int				exit_code(int code, t_mlx *vars);
 
 #endif
