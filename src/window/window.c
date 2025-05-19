@@ -2,23 +2,40 @@
 
 void	fill_background(t_mlx *vars)
 {
-	int	i;
-	int	y;
+	char	*buffer;
+	int		pixel;
+	int		endian;
+	void	*img;
 
-	i = 0;
-	while (i != W_HEIGHT)
+	int x, y;
+	int bpp;      // bits par pixel
+	int line_len; // longueur d'une ligne en octets
+	// Créer une image pour le rendu
+	img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
+	buffer = mlx_get_data_addr(img, &bpp, &line_len, &endian);
+	// Remplir le buffer de l'image
+	y = 0;
+	while (y < W_HEIGHT)
 	{
-		y = 0;
-		while (y != W_WIDTH)
+		x = 0;
+		while (x < W_WIDTH)
 		{
-			if (i < W_HEIGHT / 2)
-				mlx_pixel_put(vars->mlx, vars->win, y, i, 0xff5733);
+			// Calculer la position du pixel dans le buffer
+			pixel = (y * line_len) + (x * (bpp / 8));
+			// Plafond (moitié supérieure) : couleur 0xff5733
+			if (y < W_HEIGHT / 2)
+				*(unsigned int *)(buffer + pixel) = 0xff5733;
+			// Sol (moitié inférieure) : couleur 0x33ffff
 			else
-				mlx_pixel_put(vars->mlx, vars->win, y, i, 0x33ffff);
-			y++;
+				*(unsigned int *)(buffer + pixel) = 0x33ffff;
+			x++;
 		}
-		i++;
+		y++;
 	}
+	// Afficher l'image dans la fenêtre
+	mlx_put_image_to_window(vars->mlx, vars->win, img, 0, 0);
+	// Détruire l'image pour éviter les fuites de mémoire
+	mlx_destroy_image(vars->mlx, img);
 }
 
 void	init_window(t_mlx *vars)
