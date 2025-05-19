@@ -39,4 +39,8 @@ int			cube3D(void);
 /*PARSING*/
 int			verify_parsing(int argc, char **argv, t_parsing *data);
 int			fill_datas(t_parsing *data, int file);
+int			is_str_num(char *str);
+int			tab_size(char **tab);
+int			is_valid_color_tab(char **tab);
+int			check_datas(t_parsing *data);
 #endif

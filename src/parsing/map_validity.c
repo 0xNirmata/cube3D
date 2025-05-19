@@ -3,10 +3,12 @@
 void	print_datas(t_parsing *data)
 {
 	int i;
-	// printf("NO -> %s", data->NO);
-	// printf("SO -> %s", data->SO);
-	// printf("EA -> %s", data->EA);
-	// printf("WE -> %s", data->WE);
+	printf("NO -> %s", data->NO);
+	printf("SO -> %s", data->SO);
+	printf("EA -> %s", data->EA);
+	printf("WE -> %s", data->WE);
+	printf("F -> %s", data->F);
+	printf("C -> %s", data->C);
 	i = 0;
 	while (data->map[i])
 	{
@@ -34,10 +36,11 @@ static int	open_map_file(t_parsing *data, char *file)
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 	{
-		return (0);
 		printf(BRED "[MAP FILE]: %s\n" RESET, strerror(errno));
+		return (0);
 	}
-	fill_datas(data, fd);
+	if (!fill_datas(data, fd))
+		return (0);
 	close(fd);
 	return (1);
 }
@@ -69,6 +72,13 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 	}
 	if (!open_map_file(data, argv[1]))
 		return (0);
-	print_datas(data);	
+	else
+		printf("all datas found !\n");
+	print_datas(data);
+	if (!check_datas(data))
+	{
+		printf(BRED "[ERROR] Map has invalid datas!\n" RESET);
+		return (0);
+	}
 	return (1);
 }
