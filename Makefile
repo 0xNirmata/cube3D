@@ -5,7 +5,8 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC = cube3D.c main.c
+SRC_RENDER = window.c
+SRC = main.c window/$(SRC_RENDER) inputs/inputs.c exit/exit.c
 OBJ = $(SRC:.c=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
