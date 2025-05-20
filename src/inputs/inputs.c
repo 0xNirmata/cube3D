@@ -1,0 +1,8 @@
+#include "cube3D.h"
+
+int	input_handling(int keycode, t_mlx *vars)
+{
+	if (keycode == K_Q || keycode == K_ESC)
+		exit_code(0, vars);
+	return (0);
+}
