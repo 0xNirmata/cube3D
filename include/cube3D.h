@@ -9,6 +9,18 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <errno.h>
+
+
+/* COLOR */
+# define RED "\033[0;31m"
+# define WHITE "\x1B[37m"
+# define BLACK "\033[0;30m"
+# define GREEN "\033[0;32m"
+# define MAGENTA "\033[0;35m"
+# define CYAN "\033[0;36m"
+# define RESET "\033[0m"
+# define BRED "\033[1;31m"
 
 # define W_NAME "cube3D"
 # define W_WIDTH 1080
@@ -38,6 +50,7 @@ typedef struct s_parsing
 	char		*ea;
 	char		*c;
 	char		*f;
+	t_list	*list;
 }				t_parsing;
 
 typedef struct s_mlx
@@ -56,5 +69,19 @@ int				input_handling(int keycode, t_mlx *vars);
 /** EXIT */
 int				exit_game(t_mlx *vars);
 int				exit_code(int code, t_mlx *vars);
+
+/*PARSING*/
+int			verify_parsing(int argc, char **argv, t_parsing *data);
+int			fill_datas(t_parsing *data, int file);
+int			is_str_num(char *str);
+int			tab_size(char **tab);
+int			is_valid_color_tab(char **tab);
+int			check_datas(t_parsing *data);
+int			check_textures_orientation(t_parsing *data, char *line,
+				int *data_infos);
+/*FREE*/
+char		**ft_freetab(char **tab, int is_malloc);
+void		free_parsing(t_parsing *data);
+
 
 #endif

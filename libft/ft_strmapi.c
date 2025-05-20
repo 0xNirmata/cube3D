@@ -1,19 +1,21 @@
 #include "libft.h"
 
+// Applies a function to each character of a string and returns a new string.
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	char	*sub;
 	size_t	i;
+	size_t	slen;
+	char	*result;
 
+	slen = ft_strlen(s);
 	i = 0;
-	sub = (char *)malloc((ft_strlen(s) + 1) * sizeof(char));
-	if (!sub)
+	result = (char *)ft_calloc(slen + 1, sizeof(char));
+	if (!result)
 		return (NULL);
-	while (*(s + i))
+	while (i < slen)
 	{
-		sub[i] = f(i, s[i]);
+		result[i] = (*f)(i, s[i]);
 		i++;
 	}
-	sub[i] = '\0';
-	return (sub);
+	return (result);
 }

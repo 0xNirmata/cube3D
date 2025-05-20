@@ -1,13 +1,18 @@
 #include "libft.h"
 
-char	*ft_strrchr(const char *s, int c)
+// Finds the first occurrence of a character in a string.
+char	*ft_strrchr(const char *str, int c)
 {
-	size_t	slen;
+	long	i;
 
-	slen = ft_strlen(s);
-	while (*(s + slen) != (char)c && slen > 0)
-		slen--;
-	if (*(s + slen) == (char)c)
-		return ((char *)(s + slen));
+	i = ft_strlen(str);
+	if (c == 0)
+		return ((char *)str + i);
+	while (i >= 0)
+	{
+		if (str[i] == (unsigned char)c)
+			return ((char *)str + i);
+		i--;
+	}
 	return (NULL);
 }

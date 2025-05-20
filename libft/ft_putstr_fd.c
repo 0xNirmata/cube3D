@@ -1,10 +1,16 @@
 #include "libft.h"
 
+// Writes a string to a file descriptor.
 void	ft_putstr_fd(char *s, int fd)
 {
-	while (*s)
+	size_t	i;
+
+	if (fd < 0)
+		return ;
+	i = 0;
+	while (s[i])
 	{
-		ft_putchar_fd(*s, fd);
-		s++;
+		write(fd, &s[i], 1);
+		i++;
 	}
 }

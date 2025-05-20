@@ -1,14 +1,12 @@
 #include "libft.h"
 
-void	*ft_memset(void *s, int c, size_t n)
+// Sets a memory area to a specified value.
+void	*ft_memset(void *pointer, int value, size_t count)
 {
 	size_t	i;
 
-	i = 0;
-	while (i < n)
-	{
-		*(unsigned char *)(s + i) = (char)c;
-		i++;
-	}
-	return (s);
+	i = count;
+	while (count-- > 0)
+		*(unsigned char *)pointer++ = (unsigned char)value;
+	return (pointer - i);
 }

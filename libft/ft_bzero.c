@@ -1,6 +1,13 @@
 #include "libft.h"
 
-void	*ft_bzero(void *s, size_t n)
+// Fills a memory area with zeros.
+void	ft_bzero(void *pointer, size_t count)
 {
-	return (ft_memset(s, 0, n));
+	unsigned char	*temp;
+	size_t			i;
+
+	temp = pointer;
+	i = 0;
+	while (i++ < count)
+		*temp++ = '\0';
 }
