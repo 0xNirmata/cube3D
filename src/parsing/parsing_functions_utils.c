@@ -18,13 +18,18 @@ char	**ft_freetab(char **tab, int is_malloc)
 
 void	free_parsing(t_parsing *data)
 {
-	free(data->no);
-	free(data->so);
-	free(data->ea);
-	free(data->we);
-	free(data->c);
-	free(data->f);
-	free(data->spawn_orientation);
+	if (data->no)
+		free(data->no);
+	if (data->so)
+		free(data->so);
+	if (data->ea)
+		free(data->ea);
+	if (data->we)
+		free(data->we);
+	if (data->c)
+		free(data->c);
+	if (data->f)
+		free(data->f);
 	if (data->map)
 		ft_freetab(data->map, 1);
 	if (data->list)

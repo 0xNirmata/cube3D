@@ -25,7 +25,7 @@ void	init_datas(t_parsing *data)
 	data->so = NULL;
 	data->ea = NULL;
 	data->map = NULL;
-	data->spawn_orientation = NULL;
+	data->spawn_orientation = '\0';
 	data->c = NULL;
 	data->f = NULL;
 }
@@ -73,12 +73,14 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 	}
 	if (!open_map_file(data, argv[1]))
 		return (0);
-	else
-		printf("all datas found !\n");
-	print_datas(data);
 	if (!check_datas(data))
 	{
 		printf(BRED "[ERROR] Map has invalid datas!\n" RESET);
+		return (0);
+	}
+	if (!check_map_content(data))
+	{
+		printf(BRED "INVALID MAP !\n" RESET);
 		return (0);
 	}
 	return (1);
