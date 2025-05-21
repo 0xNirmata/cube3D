@@ -1,6 +1,6 @@
 #include "cube3D.h"
 
-static int	check_empty_line(char *str)
+int	check_empty_line(char *str)
 {
 	int	i;
 

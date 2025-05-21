@@ -24,13 +24,13 @@
 typedef struct s_parsing
 {
 	char	**map;
-	char	*spawn_orientation;
 	char	*NO;
 	char	*SO;
 	char	*WE;
 	char	*EA;
 	char	*C;
 	char	*F;
+	char	spawn_orientation;
 	t_list	*list;
 }			t_parsing;
 
@@ -46,8 +46,15 @@ int			is_valid_color_tab(char **tab);
 int			check_datas(t_parsing *data);
 int			check_textures_orientation(t_parsing *data, char *line,
 				int *data_infos);
+int			check_empty_line(char *str);
+void		printtab(char **tab);
+int			check_map_content(t_parsing *data);
+char		**alloc_biggest_line(char **tab);
+void		fill_new_map(char **newmap, char **oldmap);
+int			count_char(char **tab, char c);
+int			is_str_num_player(char *str, t_parsing *data);
+int			check_char_in_map(char **tab);
 /*FREE*/
 char		**ft_freetab(char **tab, int is_malloc);
 void		free_parsing(t_parsing *data);
-
 #endif

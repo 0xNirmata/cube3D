@@ -24,7 +24,6 @@ void	free_parsing(t_parsing *data)
 	free(data->WE);
 	free(data->C);
 	free(data->F);
-	free(data->spawn_orientation);
 	if (data->map)
 		ft_freetab(data->map, 1);
 	if (data->list)

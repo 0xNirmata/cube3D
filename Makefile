@@ -6,7 +6,8 @@ INCDIR = include
 
 # Source Files
 SRC = cube3D.c main.c parsing/map_validity.c parsing/fill_datas.c parsing/check_datas.c \
-		parsing/check_datas_utils.c parsing/parsing_functions_utils.c parsing/value_existence.c 
+		parsing/check_datas_utils.c parsing/parsing_functions_utils.c parsing/value_existence.c \
+		parsing/check_map_validity.c parsing/check_map_utils.c
 OBJ = $(SRC:.c=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))
