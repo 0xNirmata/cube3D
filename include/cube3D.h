@@ -53,12 +53,25 @@ typedef struct s_parsing
 	t_list	*list;
 }				t_parsing;
 
+typedef struct s_img
+{
+	void		*img;
+	int			line_len;
+	char		*img_buff;
+	int			bpp;
+	int			endian;
+	int			pixel;
+}				t_img;
+
 typedef struct s_mlx
 {
 	void		*mlx;
 	void		*win;
-	t_parsing	*p;
+	t_parsing	*parsing;
+	t_img		*img;
+	t_player	*player;
 }				t_mlx;
+
 
 /** WINDOW */
 void			init_window(t_mlx *vars);
