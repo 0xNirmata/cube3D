@@ -63,6 +63,11 @@ typedef struct s_img
 	int			pixel;
 }				t_img;
 
+typedef struct s_player
+{
+	void *buf;
+}	t_player;
+
 typedef struct s_mlx
 {
 	void		*mlx;
