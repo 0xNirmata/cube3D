@@ -49,8 +49,8 @@ typedef struct s_parsing
 	char		*ea;
 	char		*c;
 	char		*f;
-	char	spawn_orientation;
-	t_list	*list;
+	char		spawn_orientation;
+	t_list		*list;
 }				t_parsing;
 
 typedef struct s_img
@@ -65,7 +65,9 @@ typedef struct s_img
 
 typedef struct s_player
 {
-	void *buf;
+	double	pos[2];
+	double	dir[2];
+	double	plane[2];
 }	t_player;
 
 typedef struct s_mlx
