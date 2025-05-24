@@ -1,5 +1,25 @@
 #include "cube3D.h"
 
+void	get_player_pos(char **map, double *posx, double *posy, double *dir)
+{
+	int	x;
+	int	y;
+
+	x = 0;
+	while (map[x])
+	{
+		y = 0;
+		while (map[x][y])
+		{
+			if (ft_strcmp(map[x][y], "NWEO"))
+			{
+				posx = x;
+				posy = y;
+			}
+		}
+	}
+}
+
 void	init_player(t_player *player, double posx, double posy, )
 {
 	
@@ -23,9 +43,9 @@ int	main(int argc, char **argv)
 	t_mlx		*vars;
 	t_parsing	data;
 
+	init_vars(&vars);
 	if (!verify_parsing(argc, argv, &data))
 		return (free_parsing(&data), 1);
-	init_vars(&vars);
 	vars->parsing = &data;
 	init_window(vars);
 	mlx_hook(vars->win, KeyPress, KeyPressMask, input_handling, vars);
