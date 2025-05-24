@@ -5,12 +5,11 @@
 # include "mlx.h"
 # include <X11/X.h>
 # include <X11/keysym.h>
+# include <errno.h>
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <errno.h>
-
 
 /* COLOR */
 # define RED "\033[0;31m"
@@ -42,80 +41,82 @@
 
 typedef struct s_parsing
 {
-	char		**map;
-	char		*no;
-	char		*so;
-	char		*we;
-	char		*ea;
-	char		*c;
-	char		*f;
-	char		spawn_orientation;
-	t_list		*list;
-}				t_parsing;
+	char			**map;
+	char			*no;
+	char			*so;
+	char			*we;
+	char			*ea;
+	char			*c;
+	char			*f;
+	unsigned long	c_color;
+	unsigned long	f_color;
+	char			spawn_orientation;
+	t_list			*list;
+}					t_parsing;
 
 typedef struct s_img
 {
-	void		*img;
-	int			line_len;
-	char		*img_buff;
-	int			bpp;
-	int			endian;
-	int			pixel;
-}				t_img;
+	void			*img;
+	int				line_len;
+	char			*img_buff;
+	int				bpp;
+	int				endian;
+	int				pixel;
+}					t_img;
 
 typedef struct s_player
 {
-	double	pos[2];
-	double	dir[2];
-	double	plane[2];
-}	t_player;
+	double			pos[2];
+	double			dir[2];
+	double			plane[2];
+}					t_player;
 
 typedef struct s_mlx
 {
-	void		*mlx;
-	void		*win;
-	t_parsing	*parsing;
-	t_img		*img;
-	t_player	*player;
-}				t_mlx;
-
+	void			*mlx;
+	void			*win;
+	t_parsing		*parsing;
+	t_img			*img;
+	t_player		*player;
+}					t_mlx;
 
 /** WINDOW */
-void			init_window(t_mlx *vars);
+void				init_window(t_mlx *vars);
 
 /** INPUTS */
-int				input_handling(int keycode, t_mlx *vars);
+int					input_handling(int keycode, t_mlx *vars);
 
 /*PARSING*/
-int			verify_parsing(int argc, char **argv, t_parsing *data);
-int			fill_datas(t_parsing *data, int file);
-int			is_str_num(char *str);
-int			tab_size(char **tab);
-int			is_valid_color_tab(char **tab);
-int			check_datas(t_parsing *data);
-int			check_textures_orientation(t_parsing *data, char *line,
-				int *data_infos);
-				int			check_empty_line(char *str);
-void		printtab(char **tab);
-int			check_map_content(t_parsing *data);
-char		**alloc_biggest_line(char **tab);
-void		fill_new_map(char **newmap, char **oldmap);
-int			count_char(char **tab, char c);
-int			is_str_num_player(char *str, t_parsing *data);
-int			check_char_in_map(char **tab);
+int					verify_parsing(int argc, char **argv, t_parsing *data);
+int					fill_datas(t_parsing *data, int file);
+int					is_str_num(char *str);
+int					tab_size(char **tab);
+int					is_valid_color_tab(char **tab);
+int					check_datas(t_parsing *data);
+int					check_textures_orientation(t_parsing *data, char *line,
+						int *data_infos);
+int					check_empty_line(char *str);
+void				printtab(char **tab);
+int					check_map_content(t_parsing *data);
+char				**alloc_biggest_line(char **tab);
+void				fill_new_map(char **newmap, char **oldmap);
+int					count_char(char **tab, char c);
+int					is_str_num_player(char *str, t_parsing *data);
+int					check_char_in_map(char **tab);
+unsigned long		rgb_to_hex(int r, int g, int b);
 
 /* RENDER */
-void	render_frame(t_mlx *vars);
-void	raycasting(t_mlx *vars);
-void	fill_background(t_mlx *vars);
+void				render_frame(t_mlx *vars, t_parsing *data);
+void				raycasting(t_mlx *vars);
+void				fill_background(t_mlx *vars, t_parsing *data);
 
 /*FREE*/
-void		*smalloc(t_mlx *vars, size_t bits);
-char		**ft_freetab(char **tab, int is_malloc);
-void		free_parsing(t_parsing *data);
+void				*smalloc(t_mlx *vars, size_t bits);
+char				**ft_freetab(char **tab, int is_malloc);
+void				free_parsing(t_parsing *data);
 
 /** EXIT */
-int				exit_game(t_mlx *vars);
-int				exit_code(int code, t_mlx *vars);
+int					exit_game(t_mlx *vars);
+int					exit_code(int code, t_mlx *vars);
 
 #endif

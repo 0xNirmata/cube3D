@@ -46,13 +46,15 @@ static int	check_fc_colors(t_parsing *data)
 	char	**splitted_f;
 	char	**splitted_c;
 
-	splitted_f = ft_split(data->f + 3, ',');
+	splitted_f = ft_split(data->f + 2, ',');
 	if (!is_valid_color_tab(splitted_f))
 		return (ft_freetab(splitted_f, 1), 0);
+	data->f_color = rgb_to_hex(ft_atoi(splitted_f[0]), ft_atoi(splitted_f[1]), ft_atoi(splitted_f[2]));
 	ft_freetab(splitted_f, 1);
-	splitted_c = ft_split(data->c + 3, ',');
+	splitted_c = ft_split(data->c + 2, ',');
 	if (!is_valid_color_tab(splitted_c))
 		return (ft_freetab(splitted_c, 1), 0);
+	data->c_color = rgb_to_hex(ft_atoi(splitted_c[0]), ft_atoi(splitted_c[1]), ft_atoi(splitted_c[2]));
 	ft_freetab(splitted_c, 1);
 	return (1);
 }

@@ -10,7 +10,7 @@ SRC_WIN = window.c
 SRC = main.c window/$(SRC_WIN) render/$(SRC_RENDER) inputs/inputs.c exit/exit.c \
 		parsing/fill_datas.c parsing/check_datas.c \
 		parsing/check_datas_utils.c parsing/parsing_functions_utils.c parsing/value_existence.c \
-		parsing/check_map_validity.c parsing/check_map_utils.c parsing/map_validity.c
+		parsing/check_map_validity.c parsing/check_map_utils.c parsing/map_validity.c utils.c parsing/rgb_convertion.c
 		
 OBJ = $(SRC:.c=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
