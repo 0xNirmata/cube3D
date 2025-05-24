@@ -1,21 +1,21 @@
 #include "cube3D.h"
 
+void	init_player(t_player *player, double posx, double posy, )
+{
+	
+}
+
 void	init_vars(t_mlx **vars)
 {
-	t_player	*ptrp;
-	t_img		*ptri;
+	double	posx;
+	double	posy;
+	double	dir;
 
-	*vars = (t_mlx *)malloc(sizeof(t_mlx));
-	if (!vars)
-		exit(5);
-	ptrp = (t_player *)malloc(sizeof(t_player));
-	if (!ptrp)
-		exit(5);
-	ptri = (t_img *)malloc(sizeof(t_img));
-	if (!ptri)
-		exit(5);
-	(*vars)->img = ptri;
-	(*vars)->player = ptrp;
+	get_player_pos((*vars)->parsing->map, &posx, &posy, &dir);
+	*vars = (t_mlx *)smalloc(vars, sizeof(t_mlx));
+	(*vars)->img = (t_player *)smalloc(vars, sizeof(t_player));
+	(*vars)->player = (t_img *)smalloc(vars, sizeof(t_img));
+	init_player((*vars)->player, posx, posy, dir);
 }
 
 int	main(int argc, char **argv)
