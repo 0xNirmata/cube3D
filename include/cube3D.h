@@ -81,8 +81,8 @@ typedef struct s_mlx
 }					t_mlx;
 
 /** INIT */
-void				get_player_pos(char **map, double *posx, double *posy,
-						double *dir);
+void				init_vars(t_mlx **vars, t_parsing *parsing);
+void				get_player_pos(char **map, double *pos, double *dir);
 
 /** WINDOW */
 void				init_window(t_mlx *vars);
