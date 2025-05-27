@@ -80,6 +80,10 @@ typedef struct s_mlx
 	t_player		*player;
 }					t_mlx;
 
+/** INIT */
+void				get_player_pos(char **map, double *posx, double *posy,
+						double *dir);
+
 /** WINDOW */
 void				init_window(t_mlx *vars);
 
