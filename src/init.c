@@ -1,5 +1,29 @@
 #include "cube3D.h"
 
+void	get_player_dir(char c, double *dir)
+{
+	if (c == 'N')
+	{
+		dir[0] = 0.0f;
+		dir[1] = 0.0f;
+	}
+	else if (c == 'S')
+	{
+		dir[0] = 1.0f;
+		dir[1] = 1.0f;
+	}
+	else if (c == 'W')
+	{
+		dir[0] = 1.0f;
+		dir[1] = 0.0f;
+	}
+	else if (c == 'E')
+	{
+		dir[0] = 0.0f;
+		dir[1] = 1.0f;
+	}
+}
+
 void	get_player_pos(char **map, double *pos, double *dir)
 {
 	int	x;
@@ -16,7 +40,8 @@ void	get_player_pos(char **map, double *pos, double *dir)
 			{
 				pos[0] = x + 0.5;
 				pos[1] = y + 0.5;
-				//get_player_dir(map, dir);
+				get_player_dir(map[x][y], dir);
+				map[x][y] = 0;
 				return ;
 			}
 			y++;
@@ -33,5 +58,5 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 	(*vars)->parsing = parsing;
 	get_player_pos((*vars)->parsing->map, (*vars)->player->pos,
 		(*vars)->player->dir);
-	printf("player->posx -> %f ;; player->posy -> %f\n", (*vars)->player->pos[0], (*vars)->player->pos[1]);
+	printf("player->posx -> %f ;; player->posy -> %f\ndirx -> %f ;; diry -> %f\n", (*vars)->player->pos[0], (*vars)->player->pos[1], (*vars)->player->dir[0], (*vars)->player->dir[1]);
 }
