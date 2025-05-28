@@ -71,6 +71,16 @@ typedef struct s_player
 	double			plane[2];
 }					t_player;
 
+typedef struct s_ray
+{
+	int				side;
+	int				step[2];
+	double			dir[2];
+	double			ddist[2];
+	double			side_dist[2];
+	double			wall_dist;
+}					t_ray;
+
 typedef struct s_mlx
 {
 	void			*mlx;
