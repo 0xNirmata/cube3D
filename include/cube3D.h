@@ -75,8 +75,8 @@ typedef struct s_ray
 {
 	int				side;
 	int				step[2];
+	double			pos[2];
 	double			dir[2];
-	double			ddist[2];
 	double			side_dist[2];
 	double			wall_dist;
 }					t_ray;
@@ -88,6 +88,7 @@ typedef struct s_mlx
 	t_parsing		*parsing;
 	t_img			*img;
 	t_player		*player;
+	t_ray			*ray;
 }					t_mlx;
 
 /** INIT */
