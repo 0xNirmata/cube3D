@@ -25,7 +25,8 @@ LIBFT_INCLUDE := $(LIBFT_DIR)
 MINILIBX_DIR := ./minilibx-linux
 MLX := $(MINILIBX_DIR)/libmlx.a
 # Libraries and Linker Flags
-LDFLAGS =  -L$(MINILIBX_DIR) -L$(LIBFT_DIR)
+LDFLAGS =  -L$(MINILIBX_DIR) -L$(LIBFT_DIR) -lm
+
 LIBS =  $(MLX) $(LIBFT)
 
 # Archiver

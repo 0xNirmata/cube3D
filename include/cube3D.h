@@ -7,6 +7,7 @@
 # include <X11/keysym.h>
 # include <errno.h>
 # include <fcntl.h>
+# include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -41,14 +42,17 @@
 
 typedef struct s_color
 {
-	char letter;
-	unsigned int hex_value;
-}	t_color;
+	char			*letters;
+	unsigned int	hex_value;
+}					t_color;
 
 typedef struct s_texture
 {
-	t_color			*pixel_color;
-	char			pixel_coords[128][128];
+	t_color			pixel_color;
+	int				height;
+	int				width;
+	int				cpp;
+	char			*pixel_coords[128];
 }					t_texture;
 
 typedef struct s_parsing
@@ -64,10 +68,10 @@ typedef struct s_parsing
 	unsigned long	f_color;
 	char			spawn_orientation;
 	t_list			*list;
-	t_texture		*no_texture;
-	t_texture		*so_texture;
-	t_texture		*we_texture;
-	t_texture		*ea_texture;
+	t_texture		no_texture;
+	t_texture		so_texture;
+	t_texture		we_texture;
+	t_texture		ea_texture;
 }					t_parsing;
 
 typedef struct s_img
@@ -137,6 +141,8 @@ int					is_str_num_player(char *str, t_parsing *data);
 int					check_char_in_map(char **tab);
 unsigned long		rgb_to_hex(int r, int g, int b);
 int					fill_colors_table(int fd, t_texture *tex);
+unsigned long		str_to_ulong(char *str, char *hextab);
+
 /* RENDER */
 void				render_frame(t_mlx *vars, t_parsing *data);
 void				raycasting(t_mlx *vars);

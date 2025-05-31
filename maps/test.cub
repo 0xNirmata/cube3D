@@ -1,8 +1,8 @@
 F 250,0,250
 SO ./textures/wood_wall.xpm
-WE ./textures/we.xpm
-EA ./textures/ea.xpm
-NO ./textures/no.xpm
+WE ./textures/wall_green.xpm
+EA ./textures/wood_wall.xpm
+NO ./textures/wall_green.xpm
 
 C 20,90,0
 

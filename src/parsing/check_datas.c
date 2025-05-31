@@ -7,22 +7,22 @@ static int	check_textures_files(t_parsing *data)
 
 	tab[0] = ft_strtrim(data->no + 3, "\n");
 	fd = open(tab[0], O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, data->no_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
 		return (perror("[NO TEXTURE]"), 0);
 	close(fd);
 	tab[1] = ft_strtrim(data->so + 3, "\n");
 	fd = open(tab[1], O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, data->so_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
 		return (perror("[SO TEXTURE]"), 0);
 	close(fd);
 	tab[2] = ft_strtrim(data->ea + 3, "\n");
 	fd = open(tab[2], O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, data->ea_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
 		return (perror("[EA TEXTURE]"), 0);
 	close(fd);
 	tab[3] = ft_strtrim(data->we + 3, "\n");
 	fd = open(tab[3], O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, data->we_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
 		return (perror("[WE TEXTURE]"), 0);
 	close(fd);
 	tab[4] = NULL;
