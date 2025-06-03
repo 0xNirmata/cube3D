@@ -1,5 +1,33 @@
 #include "cube3D.h"
 
+void	dda(t_mlx *mlx)
+{
+	mlx->ray->hit = 0;
+	while (!mlx->ray->hit)
+	{
+		if (mlx->ray->side_dist[0] < mlx->ray->side_dist[1])
+		{
+			mlx->ray->side_dist[0] += delta_dist[0];
+			map_pos[0] += mlx->ray->step[0];
+			mlx->ray->side = 0;
+		}
+		else
+		{
+			mlx->ray->side_dist[1] += delta_dist[1];
+			map_pos[1] += mlx->ray->step[1];
+			mlx->ray->side = 1;
+		}
+		if (mlx->parsing->map[map_pos[1]][map_pos[0]] == '1')
+			mlx->ray->hit = 1;
+	}
+	if (mlx->ray->side == 0)
+		mlx->ray->wall_dist = (map_pos[0] - mlx->ray->pos[0]
+				+ (1 - mlx->ray->step[0]) / 2) / mlx->ray->dir[0];
+	else
+		mlx->ray->wall_dist = (map_pos[1] - mlx->ray->pos[1]
+				+ (1 - mlx->ray->step[1]) / 2) / mlx->ray->dir[1];
+}
+
 void	cast_ray(t_mlx *vars, double camx)
 {
 	t_ray	*r;

@@ -73,6 +73,7 @@ typedef struct s_player
 
 typedef struct s_ray
 {
+	int				hit;
 	int				side;
 	int				step[2];
 	double			pos[2];
