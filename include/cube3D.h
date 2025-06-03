@@ -1,7 +1,7 @@
 #ifndef CUBE3D_H
 # define CUBE3D_H
 
-#define M_PI 3.14159265359
+# define M_PI 3.14159265359
 
 # include "libft.h"
 # include "mlx.h"
@@ -104,6 +104,8 @@ typedef struct s_ray
 	double			dir[2];
 	double			side_dist[2];
 	double			wall_dist;
+	int				map_pos[2];
+	double			delta_dist[2];
 }					t_ray;
 
 typedef struct s_mlx
@@ -151,6 +153,7 @@ unsigned long		str_to_ulong(char *str, char *hextab);
 void				render_frame(t_mlx *vars, t_parsing *data);
 void				raycasting(t_mlx *vars);
 void				fill_background(t_mlx *vars, t_parsing *data);
+void				init_player_angle(t_parsing *data, t_player *player);
 
 /*FREE*/
 void				*smalloc(t_mlx *vars, size_t bits);
@@ -160,5 +163,8 @@ void				free_parsing(t_parsing *data);
 /** EXIT */
 int					exit_game(t_mlx *vars);
 int					exit_code(int code, t_mlx *vars);
+
+/*MATHS*/
+void				dda(t_mlx *mlx);
 
 #endif
