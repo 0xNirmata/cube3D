@@ -1,10 +1,10 @@
-F 20,100,0
-SO ./textures/so.xpm
+F 250,0,250
+SO ./textures/wood_wall.xpm
 WE ./textures/we.xpm
 EA ./textures/ea.xpm
 NO ./textures/no.xpm
 
-C 220,30,0
+C 20,90,0
 
 11111111111
 10000000001

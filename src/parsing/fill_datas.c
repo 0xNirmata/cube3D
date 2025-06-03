@@ -67,17 +67,6 @@ int	check_line(char *line, t_list *list, int data_infos, int file)
 	return (1);
 }
 
-// void printlist(t_list *list)
-// {
-//     t_list *tmp = list;
-
-//     while (tmp)
-//     {
-//         printf("%s", (char *)tmp->content);
-//         tmp = tmp->next;
-//     }
-// }
-
 int	fill_datas(t_parsing *data, int file)
 {
 	char	*line;

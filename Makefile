@@ -5,9 +5,10 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
-SRC_PARSING = 	parsing/fill_datas.c parsing/check_datas.c \
+SRC_PARSING =   parsing/fill_datas.c parsing/check_datas.c \
 				parsing/check_datas_utils.c parsing/parsing_functions_utils.c parsing/value_existence.c \
-				parsing/check_map_validity.c parsing/check_map_utils.c parsing/map_validity.c utils.c parsing/rgb_convertion.c
+				parsing/check_map_validity.c parsing/check_map_utils.c parsing/map_validity.c utils.c parsing/rgb_convertion.c \
+				parsing/fill_xpm_table.c
 SRC_INIT = init.c
 SRC_RENDER = render.c
 SRC_WIN = window.c
