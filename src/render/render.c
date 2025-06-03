@@ -32,3 +32,4 @@ void	render_frame(t_mlx *vars, t_parsing *data)
 	fill_background(vars, data);
 	//raycasting(vars);
 }
+

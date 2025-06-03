@@ -1,6 +1,8 @@
 #ifndef CUBE3D_H
 # define CUBE3D_H
 
+#define M_PI 3.14159265359
+
 # include "libft.h"
 # include "mlx.h"
 # include <X11/X.h>
@@ -26,6 +28,7 @@
 # define W_WIDTH 1080
 # define W_HEIGHT 720
 
+# define FOV 0.66
 //? KEYS
 # define K_Q 113
 # define K_ESC 65307
@@ -89,6 +92,7 @@ typedef struct s_player
 	double			pos[2];
 	double			dir[2];
 	double			plane[2];
+	double			ang;
 }					t_player;
 
 typedef struct s_ray
