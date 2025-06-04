@@ -1,18 +1,49 @@
 #include "cube3D.h"
 
-void calculate_wall_height(t_mlx *mlx)
+int	get_pixel_color(t_img *img, int x, int y)
 {
+	int		color;
+	char	*pixel;
+
+	if (x < 0 || x >= 128 || y < 0 || y >= 128)
+		return (0);
+
+	pixel = img->img + (y * img->line_len + x * (img->bpp / 8));
+	color = *(unsigned int *)pixel;
+	return (color);
+}
+
+void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
+{
+	int y;
 	int lineHeight;
 	int drawStart;
 	int drawEnd;
+	double step;
+	double tex_pos;
+	int tex_y;
+	unsigned int color;
 
-	lineHeight = (int)W_HEIGHT / mlx->ray->wall_dist;
-	drawStart = W_HEIGHT / 2 + -lineHeight / 2;
-	if(drawStart < 0)
+	lineHeight = (int)(W_HEIGHT / mlx->ray->wall_dist);
+
+	drawStart = -lineHeight / 2 + W_HEIGHT / 2;
+	if (drawStart < 0)
 		drawStart = 0;
-	drawEnd = lineHeight / 2 + W_HEIGHT / 2;	
-	if(drawEnd >= W_HEIGHT)
+	drawEnd = lineHeight / 2 + W_HEIGHT / 2;
+	if (drawEnd >= W_HEIGHT)
 		drawEnd = W_HEIGHT - 1;
+	step = TEX_H / lineHeight;
+	tex_pos = (drawStart - W_HEIGHT / 2 + lineHeight / 2) * step;
+	y = drawStart;
+	while (y < drawEnd)
+	{
+		tex_y = (int)tex_pos % TEX_H;
+		tex_pos += step;
+		color = get_pixel_color(mlx->parsing->no_texture.img, tex_x, tex_y);
+		mlx->walls->pixel = y * mlx->walls->line_len + x * (mlx->walls->bpp / 8);
+		*(unsigned int *)(mlx->walls->img_buff + mlx->walls->pixel) = color;
+		y++;
+	}
 }
 
 void	dda(t_mlx *mlx)
@@ -41,7 +72,6 @@ void	dda(t_mlx *mlx)
 	else
 		mlx->ray->wall_dist = (mlx->ray->map_pos[1] - mlx->ray->pos[1]
 				+ (1 - mlx->ray->step[1]) / 2) / mlx->ray->dir[1];
-	printf("wall dist = %f\n", mlx->ray->wall_dist);
 }
 
 void send_ray(t_mlx *mlx, int x)
@@ -93,21 +123,34 @@ void send_ray(t_mlx *mlx, int x)
 void	raycasting(t_mlx *vars)
 {
 	int x;
+	int pixel_tab_pos;
+	double wall_hit_pos;
 
+	vars->walls->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
+	vars->walls->img_buff = mlx_get_data_addr(vars->walls->img, &vars->walls->bpp, &vars->walls->line_len, &vars->walls->endian);
 
 	x = 0;
 	while ( x < W_WIDTH)
 	{
 		send_ray(vars, x);
+		if (vars->ray->side == 0)
+			wall_hit_pos = vars->ray->pos[1] + vars->ray->wall_dist * vars->ray->dir[1];
+		else
+			wall_hit_pos = vars->ray->pos[0] + vars->ray->wall_dist * vars->ray->dir[0];
+		wall_hit_pos -= (floor(wall_hit_pos)); // on enelve ce que ya apres l'unite pour recup la pos sur le wall et pas le monde
+		pixel_tab_pos = wall_hit_pos * TEX_W;
+		calculate_wall_height(vars, x, pixel_tab_pos);
 		x++;
 	}
+	mlx_put_image_to_window(vars->mlx, vars->win, vars->walls->img, 0, 0);
+	mlx_destroy_image(vars->mlx, vars->walls->img);
 }
 
 void	init_player_angle(t_parsing *data, t_player *player)
 {
-	if (data->spawn_orientation == 'N')
-		player->ang = 90 * (M_PI / 180);
 	if (data->spawn_orientation == 'S')
+		player->ang = 90 * (M_PI / 180);
+	if (data->spawn_orientation == 'N')
 		player->ang = 270 * (M_PI / 180);
 	if (data->spawn_orientation == 'E')
 		player->ang = 0 * (M_PI / 180);

@@ -28,7 +28,7 @@
 # define W_WIDTH 1080
 # define W_HEIGHT 720
 
-# define FOV 0.66
+# define FOV 0.9
 //? KEYS
 # define K_Q 113
 # define K_ESC 65307
@@ -43,11 +43,24 @@
 # define K_RIGHT 65363
 # define K_LEFT 65361
 
+# define TEX_H 128
+# define TEX_W 128
+
 typedef struct s_color
 {
 	char			*letters;
-	unsigned int	hex_value;
+	unsigned long	hex_value;
 }					t_color;
+
+typedef struct s_img
+{
+	void			*img;
+	int				line_len;
+	char			*img_buff;
+	int				bpp;
+	int				endian;
+	int				pixel;
+}					t_img;
 
 typedef struct s_texture
 {
@@ -56,6 +69,8 @@ typedef struct s_texture
 	int				width;
 	int				cpp;
 	char			*pixel_coords[128];
+	unsigned long	colors_hex_tab[128][128];
+	t_img			*img;
 }					t_texture;
 
 typedef struct s_parsing
@@ -77,15 +92,6 @@ typedef struct s_parsing
 	t_texture		ea_texture;
 }					t_parsing;
 
-typedef struct s_img
-{
-	void			*img;
-	int				line_len;
-	char			*img_buff;
-	int				bpp;
-	int				endian;
-	int				pixel;
-}					t_img;
 
 typedef struct s_player
 {
@@ -114,6 +120,7 @@ typedef struct s_mlx
 	void			*win;
 	t_parsing		*parsing;
 	t_img			*img;
+	t_img			*walls;
 	t_player		*player;
 	t_ray			*ray;
 }					t_mlx;

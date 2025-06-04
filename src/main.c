@@ -6,7 +6,10 @@ int	main(int argc, char **argv)
 	t_parsing	data;
 
 	if (!verify_parsing(argc, argv, &data))
+	{
+		printf("not parsing\n");
 		return (free_parsing(&data), 1);
+	}
 	init_vars(&vars, &data);
 	vars->parsing = &data;
 	init_window(vars);

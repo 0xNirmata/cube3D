@@ -7,6 +7,16 @@ void	fill_background(t_mlx *vars, t_parsing *data)
 
 	vars->img->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
 	vars->img->img_buff = mlx_get_data_addr(vars->img->img, &vars->img->bpp, &vars->img->line_len, &vars->img->endian);
+
+	vars->parsing->no_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->no, &vars->parsing->no_texture.width, &vars->parsing->no_texture.height);
+	vars->parsing->so_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->so, &vars->parsing->so_texture.width, &vars->parsing->so_texture.height);
+	vars->parsing->ea_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->ea, &vars->parsing->ea_texture.width, &vars->parsing->ea_texture.height);
+	vars->parsing->we_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->we, &vars->parsing->we_texture.width, &vars->parsing->we_texture.height);
+
+	vars->parsing->no_texture.img->img_buff = mlx_get_data_addr(vars->parsing->no_texture.img->img, &vars->parsing->no_texture.img->bpp, &vars->parsing->no_texture.img->line_len, &vars->parsing->no_texture.img->endian);
+	vars->parsing->so_texture.img->img_buff = mlx_get_data_addr(vars->parsing->so_texture.img->img, &vars->parsing->so_texture.img->bpp, &vars->parsing->so_texture.img->line_len, &vars->parsing->so_texture.img->endian);
+	vars->parsing->ea_texture.img->img_buff = mlx_get_data_addr(vars->parsing->ea_texture.img->img, &vars->parsing->ea_texture.img->bpp, &vars->parsing->ea_texture.img->line_len, &vars->parsing->ea_texture.img->endian);
+	vars->parsing->we_texture.img->img_buff = mlx_get_data_addr(vars->parsing->we_texture.img->img, &vars->parsing->we_texture.img->bpp, &vars->parsing->we_texture.img->line_len, &vars->parsing->we_texture.img->endian);
 	y = 0;
 	while (y < W_HEIGHT)
 	{

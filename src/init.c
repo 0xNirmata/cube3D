@@ -54,9 +54,15 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 {
 	*vars = (t_mlx *)smalloc(*vars, sizeof(t_mlx));
 	(*vars)->img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->walls = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->player = (t_player *)smalloc(*vars, sizeof(t_player));
 	(*vars)->parsing = parsing;
 	(*vars)->ray = (t_ray *)smalloc(*vars, sizeof(t_ray));
+
+	(*vars)->parsing->no_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->parsing->so_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->parsing->ea_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->parsing->we_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	get_player_pos((*vars)->parsing->map, (*vars)->player->pos,
 		(*vars)->player->dir);
 	init_player_angle(parsing, (*vars)->player);

@@ -40,10 +40,6 @@ int	fill_color_struct(t_list *list, t_texture *tex)
 	tmp = list;
 	if (!list || !fill_xpm_infos(tmp, tex))
 		return (0);
-
-	if (!tex->pixel_color.letters)
-		return (0);
-
 	printf("\n\n NEW TEXTURE LOADED cpp = %d!\n\n", tex->cpp);
 	while (tmp)
 	{
@@ -53,8 +49,6 @@ int	fill_color_struct(t_list *list, t_texture *tex)
 					tex->cpp);
 			tex->pixel_color.hex_value = str_to_ulong((char *)tmp->content + 1
 					+ tex->cpp + 4, "0123456789ABCDEF");
-			printf("letters -> %s\nhex value -> %u\n",
-				tex->pixel_color.letters, tex->pixel_color.hex_value);
 		}
 		tmp = tmp->next;
 	}

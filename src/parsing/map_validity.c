@@ -78,6 +78,7 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 		printf(BRED "[ERROR] Map has invalid datas!\n" RESET);
 		return (0);
 	}
+
 	if (!check_map_content(data))
 	{
 		printf(BRED "INVALID MAP !\n" RESET);
