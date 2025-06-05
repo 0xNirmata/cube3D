@@ -29,7 +29,7 @@
 # define W_HEIGHT 720
 
 # define FOV 0.9
-# define MS 0.02
+# define MS 0.01
 
 //? KEYS
 # define K_Q 113
