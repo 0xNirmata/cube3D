@@ -14,7 +14,7 @@ int	main(int argc, char **argv)
 	vars->parsing = &data;
 	init_window(vars);
 	render_frame(vars, &data);
-	// mlx_hook(vars->win, KeyPress, KeyPressMask, input_handling, vars);
+	mlx_hook(vars->win, KeyPress, KeyPressMask, input_handling, vars);
 	mlx_hook(vars->win, DestroyNotify, ButtonPressMask, exit_game, vars);
 	mlx_loop(vars->mlx);
 	free_parsing(&data);
