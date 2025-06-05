@@ -1,7 +1,7 @@
 SO ./textures/wood_wall.xpm
-WE ./textures/wall_green.xpm
+WE ./textures/wood_wall.xpm
 EA ./textures/wood_wall.xpm
-NO ./textures/wall_green.xpm
+NO ./textures/wood_wall.xpm
 
 C 255,255,255
 F 255,0,0

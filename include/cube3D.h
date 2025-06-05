@@ -52,6 +52,7 @@ typedef struct s_color
 {
 	char			*letters;
 	unsigned long	hex_value;
+	struct s_color	*next;
 }					t_color;
 
 typedef struct s_img
@@ -66,12 +67,12 @@ typedef struct s_img
 
 typedef struct s_texture
 {
-	t_color			pixel_color;
+	t_color			*pixel_color;
 	int				height;
 	int				width;
 	int				cpp;
 	char			*pixel_coords[128];
-	unsigned long	colors_hex_tab[128][128];
+	unsigned int	colors_hex_tab[128][128];
 	t_img			*img;
 }					t_texture;
 
@@ -84,8 +85,8 @@ typedef struct s_parsing
 	char			*ea;
 	char			*c;
 	char			*f;
-	unsigned long	c_color;
-	unsigned long	f_color;
+	unsigned int	c_color;
+	unsigned int	f_color;
 	char			spawn_orientation;
 	t_list			*list;
 	t_texture		no_texture;
@@ -93,7 +94,6 @@ typedef struct s_parsing
 	t_texture		we_texture;
 	t_texture		ea_texture;
 }					t_parsing;
-
 
 typedef struct s_player
 {
@@ -154,9 +154,9 @@ void				fill_new_map(char **newmap, char **oldmap);
 int					count_char(char **tab, char c);
 int					is_str_num_player(char *str, t_parsing *data);
 int					check_char_in_map(char **tab);
-unsigned long		rgb_to_hex(int r, int g, int b);
+unsigned int		rgb_to_hex(int r, int g, int b);
 int					fill_colors_table(int fd, t_texture *tex);
-unsigned long		str_to_ulong(char *str, char *hextab);
+unsigned int		str_to_ulong(char *str, char *hextab);
 
 /* RENDER */
 void				render_frame(t_mlx *vars, t_parsing *data);

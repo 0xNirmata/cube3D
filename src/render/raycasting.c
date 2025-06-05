@@ -1,15 +1,21 @@
 #include "cube3D.h"
 
-int	get_pixel_color(t_img *img, int x, int y)
+unsigned int	get_pixel_color(int x, int y, t_mlx *mlx)
 {
 	int		color;
-	char	*pixel;
+	// char	*pixel;
 
 	if (x < 0 || x >= 128 || y < 0 || y >= 128)
-		return (0);
+	{
+		printf("yes hors limite\n");
+		return (0xFF00FF);
+	}
 
-	pixel = img->img + (y * img->line_len + x * (img->bpp / 8));
-	color = *(unsigned int *)pixel;
+	// pixel = img->img + (y * img->line_len + x * (img->bpp / 8));
+
+	// color = *(unsigned int *)pixel;
+	// printf("pixel (%d,%d) = %#08x\n", x, y, mlx->parsing->no_texture.colors_hex_tab[y][x]);
+	color = mlx->parsing->no_texture.colors_hex_tab[y][x];
 	return (color);
 }
 
@@ -32,14 +38,15 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 	drawEnd = lineHeight / 2 + W_HEIGHT / 2;
 	if (drawEnd >= W_HEIGHT)
 		drawEnd = W_HEIGHT - 1;
-	step = TEX_H / lineHeight;
-	tex_pos = (drawStart - W_HEIGHT / 2 + lineHeight / 2) * step;
+	step = (double)TEX_H / lineHeight;
+	// printf("step = %f , %d %d, %f\n", step, TEX_H, lineHeight, (double)(TEX_H / lineHeight));
+	tex_pos = ((double)(drawStart - W_HEIGHT / 2 + lineHeight / 2)) * step;
 	y = drawStart;
 	while (y < drawEnd)
 	{
-		tex_y = (int)tex_pos % TEX_H;
+		tex_y = (int)tex_pos & (TEX_H - 1);
 		tex_pos += step;
-		color = get_pixel_color(mlx->parsing->no_texture.img, tex_x, tex_y);
+		color = get_pixel_color(tex_x, tex_y, mlx);
 		mlx->walls->pixel = y * mlx->walls->line_len + x * (mlx->walls->bpp / 8);
 		*(unsigned int *)(mlx->walls->img_buff + mlx->walls->pixel) = color;
 		y++;
@@ -128,6 +135,7 @@ void	raycasting(t_mlx *vars)
 
 	vars->walls->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
 	vars->walls->img_buff = mlx_get_data_addr(vars->walls->img, &vars->walls->bpp, &vars->walls->line_len, &vars->walls->endian);
+	printf("buffer = %s\n", vars->parsing->no_texture.img->img_buff);
 
 	x = 0;
 	while ( x < W_WIDTH)
