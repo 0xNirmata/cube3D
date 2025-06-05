@@ -35,7 +35,7 @@ ARFLAGS = rcs
 
 # Compiler and Flags
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I$(INCDIR) -g3 -I$(MINILIBX_DIR) -I/usr/include/X11 -I$(LIBFT_INCLUDE)
+CFLAGS = -Wall -Wextra -Werror -I$(INCDIR) -g3 -I$(MINILIBX_DIR) -I/usr/include/X11 -I$(LIBFT_INCLUDE) -lm
 
 # Detect OS for Flags MiniLibx
 UNAME_S := $(shell uname -s)
@@ -79,7 +79,7 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 
 # Linking Rule
 $(NAME): $(OBJ) $(LIBFT)
-	$(V)$(CC) $(CFLAGS) $(LDFLAGS) $(OBJ) $(BONUS_OBJ) $(LIBS) $(MLXFLAGS) -o $(NAME)
+	$(V)$(CC) $(CFLAGS) $(OBJ) $(BONUS_OBJ) $(LIBS) $(MLXFLAGS) $(LDFLAGS) -o $(NAME)
 	$(V)echo $(GREEN)"[$(NAME)] Executable created ✅"$(RESET)
 
 # Libft
