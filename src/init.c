@@ -4,23 +4,23 @@ void	get_player_dir(char c, double *dir)
 {
 	if (c == 'N')
 	{
-		dir[0] = 0.0f;
-		dir[1] = 0.0f;
+		dir[0] = 1.0f;
+		dir[1] = 1.0f;
 	}
 	else if (c == 'S')
 	{
-		dir[0] = 1.0f;
-		dir[1] = 1.0f;
+		dir[0] = -1.0f;
+		dir[1] = -1.0f;
 	}
 	else if (c == 'W')
 	{
-		dir[0] = 1.0f;
-		dir[1] = 0.0f;
+		dir[0] = -1.0f;
+		dir[1] = 1.0f;
 	}
 	else if (c == 'E')
 	{
-		dir[0] = 0.0f;
-		dir[1] = 1.0f;
+		dir[0] = 1.0f;
+		dir[1] = -1.0f;
 	}
 }
 
