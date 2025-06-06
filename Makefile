@@ -34,7 +34,7 @@ AR = ar
 ARFLAGS = rcs
 
 # Compiler and Flags
-CC = cc
+CC = gcc
 CFLAGS = -Wall -Wextra -Werror -I$(INCDIR) -g3 -I$(MINILIBX_DIR) -I/usr/include/X11 -I$(LIBFT_INCLUDE) -lm
 
 # Detect OS for Flags MiniLibx
