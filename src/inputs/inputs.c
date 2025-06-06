@@ -10,7 +10,8 @@ void	keys_up_down(t_mlx *vars, int keycode)
 		printf("Enter move forward\n");
 		npos_x = vars->player->pos[0] + vars->player->dir[0] * MS;
 		npos_y = vars->player->pos[1] + vars->player->dir[1] * MS;
-		if (vars->parsing->map[(int)npos_y][(int)((vars->player->pos[0] + vars->player->dir[0]) * (MS + 0.1))] != '1')
+		if (vars->parsing->map[(int)npos_y][(int)((vars->player->pos[0]
+				+ vars->player->dir[0]) * (MS + 0.1))] != '1')
 			vars->player->pos[0] += npos_x * MS;
 		if (vars->parsing->map[(int)vars->player->pos[1]][(int)npos_x] != '1')
 			vars->player->pos[1] += npos_y * MS;
@@ -20,7 +21,8 @@ void	keys_up_down(t_mlx *vars, int keycode)
 		printf("Enter move forward\n");
 		npos_x = vars->player->pos[0] - vars->player->dir[0] * MS;
 		npos_y = vars->player->pos[1] - vars->player->dir[1] * MS;
-		if (vars->parsing->map[(int)npos_y][(int)((vars->player->pos[0] - vars->player->dir[0]) * (MS + 0.1))] != '1')
+		if (vars->parsing->map[(int)npos_y][(int)((vars->player->pos[0]
+				- vars->player->dir[0]) * (MS + 0.1))] != '1')
 			vars->player->pos[0] -= npos_x * MS;
 		if (vars->parsing->map[(int)vars->player->pos[1]][(int)npos_x] != '1')
 			vars->player->pos[1] -= npos_y * MS;
@@ -32,6 +34,7 @@ int	input_handling(int keycode, t_mlx *vars)
 	if (keycode == K_Q || keycode == K_ESC)
 		exit_code(0, vars);
 	keys_up_down(vars, keycode);
+	key_left_right(vars, keycode);
 	render_frame(vars, vars->parsing);
 	return (0);
 }
