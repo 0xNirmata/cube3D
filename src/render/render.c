@@ -2,11 +2,11 @@
 
 void	fill_background(t_mlx *vars, t_parsing *data)
 {
-	int	x;
-	int	y;
+	// int	x;
+	// int	y;
 
-	vars->img->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
-	vars->img->img_buff = mlx_get_data_addr(vars->img->img, &vars->img->bpp, &vars->img->line_len, &vars->img->endian);
+	// vars->img->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
+	// vars->img->img_buff = mlx_get_data_addr(vars->img->img, &vars->img->bpp, &vars->img->line_len, &vars->img->endian);
 
 	vars->parsing->no_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->no, &vars->parsing->no_texture.width, &vars->parsing->no_texture.height);
 	vars->parsing->so_texture.img->img = mlx_xpm_file_to_image(vars->mlx, vars->parsing->so, &vars->parsing->so_texture.width, &vars->parsing->so_texture.height);
@@ -17,24 +17,26 @@ void	fill_background(t_mlx *vars, t_parsing *data)
 	vars->parsing->so_texture.img->img_buff = mlx_get_data_addr(vars->parsing->so_texture.img->img, &vars->parsing->so_texture.img->bpp, &vars->parsing->so_texture.img->line_len, &vars->parsing->so_texture.img->endian);
 	vars->parsing->ea_texture.img->img_buff = mlx_get_data_addr(vars->parsing->ea_texture.img->img, &vars->parsing->ea_texture.img->bpp, &vars->parsing->ea_texture.img->line_len, &vars->parsing->ea_texture.img->endian);
 	vars->parsing->we_texture.img->img_buff = mlx_get_data_addr(vars->parsing->we_texture.img->img, &vars->parsing->we_texture.img->bpp, &vars->parsing->we_texture.img->line_len, &vars->parsing->we_texture.img->endian);
-	y = 0;
-	while (y < W_HEIGHT)
-	{
-		x = 0;
-		while (x < W_WIDTH)
-		{
-			vars->img->pixel = (y * vars->img->line_len)
-				+ (x * (vars->img->bpp / 8));
-			if (y < W_HEIGHT / 2)
-				*(unsigned int *)(vars->img->img_buff + vars->img->pixel) = data->c_color;
-			else
-				*(unsigned int *)(vars->img->img_buff + vars->img->pixel) = data->f_color;
-			x++;
-		}
-		y++;
-	}
-	mlx_put_image_to_window(vars->mlx, vars->win, vars->img->img, 0, 0);
-	mlx_destroy_image(vars->mlx, vars->img->img);
+	// y = 0;
+
+	(void)data;
+	// while (y < W_HEIGHT)
+	// {
+	// 	x = 0;
+	// 	while (x < W_WIDTH)
+	// 	{
+	// 		vars->img->pixel = (y * vars->img->line_len)
+	// 			+ (x * (vars->img->bpp / 8));
+	// 		if (y < W_HEIGHT / 2)
+	// 			*(unsigned int *)(vars->img->img_buff + vars->img->pixel) = data->c_color;
+	// 		else
+	// 			*(unsigned int *)(vars->img->img_buff + vars->img->pixel) = data->f_color;
+	// 		x++;
+	// 	}
+	// 	y++;
+	// }
+	// mlx_put_image_to_window(vars->mlx, vars->win, vars->img->img, 0, 0);
+	// mlx_destroy_image(vars->mlx, vars->img->img);
 }
 
 void	render_frame(t_mlx *vars, t_parsing *data)

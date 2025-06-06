@@ -25,8 +25,8 @@
 # define BRED "\033[1;31m"
 
 # define W_NAME "cube3D"
-# define W_WIDTH 1080
-# define W_HEIGHT 720
+# define W_WIDTH 1920
+# define W_HEIGHT 1080
 
 # define FOV 0.9
 # define MS 0.01

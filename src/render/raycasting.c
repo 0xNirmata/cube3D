@@ -138,6 +138,23 @@ void	raycasting(t_mlx *vars)
 	printf("buffer = %s\n", vars->parsing->no_texture.img->img_buff);
 
 	x = 0;
+	int y = 0;
+	while (y < W_HEIGHT)
+	{
+		x = 0;
+		while (x < W_WIDTH)
+		{
+			vars->walls->pixel = (y * vars->walls->line_len)
+				+ (x * (vars->walls->bpp / 8));
+			if (y < W_HEIGHT / 2)
+				*(unsigned int *)(vars->walls->img_buff + vars->walls->pixel) = vars->parsing->c_color;
+			else
+				*(unsigned int *)(vars->walls->img_buff + vars->walls->pixel) = vars->parsing->f_color;
+			x++;
+		}
+		y++;
+	}
+	x = 0;
 	while ( x < W_WIDTH)
 	{
 		send_ray(vars, x);
