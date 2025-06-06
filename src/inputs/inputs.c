@@ -26,24 +26,34 @@ void	keys_up_down(t_mlx *vars, int keycode)
 		}
 	}
 }
-/*void	key_left_right(t_mlx *vars, int keycode)
+void	key_left_right(t_mlx *vars, int keycode)
 {
-	double	ndir_x;
+	// double	ndir_x;
 
-	if (keycode == K_LEFT || keycode == K_A)
+	if (keycode == K_LEFT)
 	{
-		printf("Enter left right\n");
-		ndir_x = vars->player->dir[0] + MS;
-		printf("ndir_x -> %f\n", ndir_x);
-		vars->player->dir[0] = ndir_x;
+		printf("Enter left\n");
+		vars->player->ang += -0.2;
+		// ndir_x = vars->player->dir[0] + MS;
+		// printf("ndir_x -> %f\n", ndir_x);
+		// vars->player->dir[0] = ndir_x;
 	}
-}*/
+
+	if (keycode == K_RIGHT)
+	{
+		printf("Enter right\n");
+		vars->player->ang += 0.2;
+		// ndir_x = vars->player->dir[0] + MS;
+		// printf("ndir_x -> %f\n", ndir_x);
+		// vars->player->dir[0] = ndir_x;
+	}
+}
 int	input_handling(int keycode, t_mlx *vars)
 {
 	if (keycode == K_Q || keycode == K_ESC)
 		exit_code(0, vars);
 	keys_up_down(vars, keycode);
-	//key_left_right(vars, keycode);
+	key_left_right(vars, keycode);
 	render_frame(vars, vars->parsing);
 	return (0);
 }

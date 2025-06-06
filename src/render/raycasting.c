@@ -135,7 +135,6 @@ void	raycasting(t_mlx *vars)
 
 	vars->walls->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
 	vars->walls->img_buff = mlx_get_data_addr(vars->walls->img, &vars->walls->bpp, &vars->walls->line_len, &vars->walls->endian);
-	printf("buffer = %s\n", vars->parsing->no_texture.img->img_buff);
 
 	x = 0;
 	int y = 0;
