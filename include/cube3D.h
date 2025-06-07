@@ -28,8 +28,9 @@
 # define W_WIDTH 1920
 # define W_HEIGHT 1080
 
-# define FOV 0.9
+# define FOV 0.66
 # define MS 0.08
+# define RS 0.04
 
 //? KEYS
 # define K_Q 113
@@ -125,6 +126,8 @@ typedef struct s_mlx
 	t_img			*walls;
 	t_player		*player;
 	t_ray			*ray;
+	t_texture		*front_tex;
+	t_texture		*side_tex;
 }					t_mlx;
 
 /** INIT */
@@ -149,7 +152,7 @@ int					check_textures_orientation(t_parsing *data, char *line,
 int					check_empty_line(char *str);
 void				printtab(char **tab);
 int					check_map_content(t_parsing *data);
-char				**alloc_biggest_line(char **tab);
+char				**alloc_biggest_line(char **tab, char c);
 void				fill_new_map(char **newmap, char **oldmap);
 int					count_char(char **tab, char c);
 int					is_str_num_player(char *str, t_parsing *data);
@@ -162,7 +165,8 @@ unsigned int		str_to_ulong(char *str, char *hextab);
 void				render_frame(t_mlx *vars, t_parsing *data);
 void				raycasting(t_mlx *vars);
 void				fill_background(t_mlx *vars, t_parsing *data);
-void				init_player_angle(t_parsing *data, t_player *player);
+void				init_player_angle(t_mlx *vars, t_parsing *data,
+						t_player *player);
 
 /*FREE*/
 void				*smalloc(t_mlx *vars, size_t bits);

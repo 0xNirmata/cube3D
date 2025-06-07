@@ -29,7 +29,6 @@ void	get_player_pos(char **map, double *pos, double *dir)
 	int	x;
 	int	y;
 
-	(void)dir;
 	x = 0;
 	while (map[x])
 	{
@@ -41,7 +40,7 @@ void	get_player_pos(char **map, double *pos, double *dir)
 				pos[0] = x + 0.5;
 				pos[1] = y + 0.5;
 				get_player_dir(map[x][y], dir);
-				map[x][y] = 0;
+				map[x][y] = '0';
 				return ;
 			}
 			y++;
@@ -52,6 +51,8 @@ void	get_player_pos(char **map, double *pos, double *dir)
 
 void	init_vars(t_mlx **vars, t_parsing *parsing)
 {
+	char **tab;
+
 	*vars = (t_mlx *)smalloc(*vars, sizeof(t_mlx));
 	(*vars)->img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->walls = (t_img *)smalloc(*vars, sizeof(t_img));
@@ -63,8 +64,14 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 	(*vars)->parsing->so_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->ea_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->we_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	tab = alloc_biggest_line((*vars)->parsing->map, '1');
+	fill_new_map(tab, (*vars)->parsing->map);
+	ft_freetab((*vars)->parsing->map, 1);
+	(*vars)->parsing->map = tab;
+	printtab((*vars)->parsing->map);
+	printf("\n\n");
 	get_player_pos((*vars)->parsing->map, (*vars)->player->pos,
 		(*vars)->player->dir);
-	init_player_angle(parsing, (*vars)->player);
+	init_player_angle(*vars, parsing, (*vars)->player);
 	// printf("player->posx -> %f ;; player->posy -> %f\ndirx -> %f ;; diry -> %f\n", (*vars)->player->pos[0], (*vars)->player->pos[1], (*vars)->player->dir[0], (*vars)->player->dir[1]);
 }

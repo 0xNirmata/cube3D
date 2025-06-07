@@ -9,15 +9,15 @@ static int	check_textures_files(t_parsing *data)
 		return (perror("[NO TEXTURE]"), 0);
 	close(fd);
 	fd = open(data->so, O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->so_texture))
 		return (perror("[SO TEXTURE]"), 0);
 	close(fd);
 	fd = open(data->ea, O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->ea_texture))
 		return (perror("[EA TEXTURE]"), 0);
 	close(fd);
 	fd = open(data->we, O_RDONLY);
-	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
+	if (fd == -1 || !fill_colors_table(fd, &data->we_texture))
 		return (perror("[WE TEXTURE]"), 0);
 	close(fd);
 	return (1);

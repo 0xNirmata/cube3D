@@ -16,6 +16,7 @@ void	print_datas(t_parsing *data)
 		printf("%s", data->map[i]);
 		i++;
 	}
+	printf("\n");
 }
 
 void	init_datas(t_parsing *data)

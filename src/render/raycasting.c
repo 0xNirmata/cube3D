@@ -15,7 +15,10 @@ unsigned int	get_pixel_color(int x, int y, t_mlx *mlx)
 
 	// color = *(unsigned int *)pixel;
 	// printf("pixel (%d,%d) = %#08x\n", x, y, mlx->parsing->no_texture.colors_hex_tab[y][x]);
-	color = mlx->parsing->no_texture.colors_hex_tab[y][x];
+	if (mlx->ray->side == 0)
+		color =  mlx->side_tex->colors_hex_tab[y][x];
+	else 
+		color = mlx->front_tex->colors_hex_tab[y][x];
 	return (color);
 }
 
@@ -53,6 +56,34 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 	}
 }
 
+// void	check_wall_orientation(t_mlx *mlx)
+// {
+// 	if (mlx->ray->side == 0)
+// 	{
+// 		if (mlx->ray->dir[0] > 0)
+// 			mlx->ray->wall_orientation = WEST;
+// 		else
+// 			mlx->ray->wall_orientation = EAST;
+// 	}
+// 	else
+// 	{
+// 		if (mlx->ray->dir[1] > 0)
+// 			mlx->ray->wall_orientation = NORTH;
+// 		else
+// 			mlx->ray->wall_orientation = SOUTH;
+// 	}
+// }
+int len_map_height(char **tab)
+{
+	int i = 0;
+
+	while (tab[i])
+	{
+		i++;
+	}
+	return (i);
+}
+
 void	dda(t_mlx *mlx)
 {
 	mlx->ray->hit = 0;
@@ -69,6 +100,14 @@ void	dda(t_mlx *mlx)
 			mlx->ray->side_dist[1] += mlx->ray->delta_dist[1];
 			mlx->ray->map_pos[1] += mlx->ray->step[1];
 			mlx->ray->side = 1;
+		}
+		int map_width = ft_strlen(mlx->parsing->map[0]);
+		int map_height = len_map_height(mlx->parsing->map);
+		if (mlx->ray->map_pos[1] < 0 || mlx->ray->map_pos[1] >= map_height
+			|| mlx->ray->map_pos[0] < 0 || mlx->ray->map_pos[0] >= map_width)
+		{
+			mlx->ray->hit = 1;
+			return;
 		}
 		if (mlx->parsing->map[mlx->ray->map_pos[1]][mlx->ray->map_pos[0]] == '1')
 			mlx->ray->hit = 1;
@@ -170,7 +209,7 @@ void	raycasting(t_mlx *vars)
 	mlx_destroy_image(vars->mlx, vars->walls->img);
 }
 
-void	init_player_angle(t_parsing *data, t_player *player)
+void	init_player_angle(t_mlx *vars, t_parsing *data, t_player *player)
 {
 	if (data->spawn_orientation == 'S')
 		player->ang = 90 * (M_PI / 180);
@@ -180,4 +219,13 @@ void	init_player_angle(t_parsing *data, t_player *player)
 		player->ang = 0 * (M_PI / 180);
 	if (data->spawn_orientation == 'W')
 		player->ang = 180 * (M_PI / 180);
+
+	if (vars->player->ang > 3.14)
+		vars->front_tex = &vars->parsing->no_texture;
+	else
+		vars->front_tex = &vars->parsing->so_texture;
+	if (vars->player->ang >=  1.57 && vars->player->ang <= 4.71)
+		vars->side_tex = &vars->parsing->ea_texture;
+	else
+		vars->side_tex = &vars->parsing->we_texture;	
 }

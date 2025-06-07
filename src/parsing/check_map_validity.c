@@ -59,7 +59,7 @@ static int	flood_fill(t_parsing *data)
 	int		coords[2];
 	char	**tab;
 
-	tab = alloc_biggest_line(data->map);
+	tab = alloc_biggest_line(data->map, '9');
 	fill_new_map(tab, data->map);
 	nine_count = count_char(tab, '9');
 	find_player_pos(tab, coords);

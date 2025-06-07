@@ -1,6 +1,6 @@
 #include "cube3D.h"
 
-char	**alloc_biggest_line(char **tab)
+char	**alloc_biggest_line(char **tab, char c)
 {
 	int		i;
 	int		count;
@@ -20,7 +20,7 @@ char	**alloc_biggest_line(char **tab)
 	while (++tmp < i + 2)
 	{
 		newtab[tmp] = malloc(sizeof(char) * (count + 2));
-		ft_memset(newtab[tmp], '9', count + 1);
+		ft_memset(newtab[tmp], c, count + 1);
 		newtab[tmp][count + 1] = '\0';
 	}
 	newtab[tmp] = NULL;
