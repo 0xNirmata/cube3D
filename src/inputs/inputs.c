@@ -5,19 +5,16 @@ void	keys_up_down(t_mlx *vars, int keycode)
 	double	npos_x;
 	double	npos_y;
 
-	printtab(vars->parsing->map);
 	if (keycode == K_W || keycode == K_UP)
 	{
 		npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
 		npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
-		printf("player pos before (%f, %f) and (%d, %d)\n", npos_y, npos_x, (int)npos_y, (int)npos_x);
 		if (vars->parsing->map[(int)npos_y][(int)npos_x] != '1')
 		{
 			vars->player->pos[0] = npos_y;
 			vars->player->pos[1] = npos_x;
 
 		}
-		printf("player pos (%f, %f)\n", npos_y, npos_x);
 	}
 	else if (keycode == K_S || keycode == K_DOWN)
 	{

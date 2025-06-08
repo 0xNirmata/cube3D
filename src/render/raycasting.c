@@ -3,22 +3,26 @@
 unsigned int	get_pixel_color(int x, int y, t_mlx *mlx)
 {
 	int		color;
-	// char	*pixel;
 
 	if (x < 0 || x >= 128 || y < 0 || y >= 128)
 	{
 		printf("yes hors limite\n");
 		return (0xFF00FF);
 	}
-
-	// pixel = img->img + (y * img->line_len + x * (img->bpp / 8));
-
-	// color = *(unsigned int *)pixel;
-	// printf("pixel (%d,%d) = %#08x\n", x, y, mlx->parsing->no_texture.colors_hex_tab[y][x]);
 	if (mlx->ray->side == 0)
-		color =  mlx->side_tex->colors_hex_tab[y][x];
-	else 
-		color = mlx->front_tex->colors_hex_tab[y][x];
+	{
+		if (mlx->ray->dir[0] > 0)
+			color =  mlx->parsing->we_texture.colors_hex_tab[y][x];
+		else
+			color =  mlx->parsing->ea_texture.colors_hex_tab[y][x];
+	}
+	else
+	{
+		if (mlx->ray->dir[1] > 0)
+			color =  mlx->parsing->no_texture.colors_hex_tab[y][x];
+		else
+			color =  mlx->parsing->so_texture.colors_hex_tab[y][x];
+	}
 	return (color);
 }
 
@@ -39,7 +43,7 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 		drawStart = 0;
 	drawEnd = lineHeight / 2 + W_HEIGHT / 2;
 	if (drawEnd >= W_HEIGHT)
-		drawEnd = W_HEIGHT - 1;
+		drawEnd = W_HEIGHT;
 	step = (double)TEX_H / lineHeight;
 	// printf("step = %f , %d %d, %f\n", step, TEX_H, lineHeight, (double)(TEX_H / lineHeight));
 	tex_pos = ((double)(drawStart - W_HEIGHT / 2 + lineHeight / 2)) * step;
@@ -55,23 +59,6 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 	}
 }
 
-// void	check_wall_orientation(t_mlx *mlx)
-// {
-// 	if (mlx->ray->side == 0)
-// 	{
-// 		if (mlx->ray->dir[0] > 0)
-// 			mlx->ray->wall_orientation = WEST;
-// 		else
-// 			mlx->ray->wall_orientation = EAST;
-// 	}
-// 	else
-// 	{
-// 		if (mlx->ray->dir[1] > 0)
-// 			mlx->ray->wall_orientation = NORTH;
-// 		else
-// 			mlx->ray->wall_orientation = SOUTH;
-// 	}
-// }
 int len_map_height(char **tab)
 {
 	int i = 0;
@@ -112,12 +99,12 @@ void	dda(t_mlx *mlx)
 			mlx->ray->hit = 1;
 	}
 	if (mlx->ray->side == 0)
-	mlx->ray->wall_dist = (mlx->ray->map_pos[0] - mlx->ray->pos[0]
-		+ (1 - mlx->ray->step[0]) / 2) / mlx->ray->dir[0];
-		else
+		mlx->ray->wall_dist = (mlx->ray->map_pos[0] - mlx->ray->pos[0]
+			+ (1 - mlx->ray->step[0]) / 2) / mlx->ray->dir[0];
+	else
 		mlx->ray->wall_dist = (mlx->ray->map_pos[1] - mlx->ray->pos[1]
 			+ (1 - mlx->ray->step[1]) / 2) / mlx->ray->dir[1];
-		}
+}
 		
 void send_ray(t_mlx *mlx, int x)
 		{
@@ -162,6 +149,8 @@ void send_ray(t_mlx *mlx, int x)
 		mlx->ray->side_dist[1] = (mlx->ray->map_pos[1] + 1.0 - mlx->ray->pos[1]) * mlx->ray->delta_dist[1];
 	}
 	dda(mlx);
+	// mlx->ray->wall_dist *= cos(camera_x * FOV);
+	mlx->ray->wall_dist = mlx->ray->wall_dist * cos((FOV / 2));
 }
 
 
