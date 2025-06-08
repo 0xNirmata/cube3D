@@ -33,14 +33,14 @@ void	key_left_right(t_mlx *vars, int keycode)
 
 	if (keycode == K_LEFT)
 	{
-		printf("Enter left\n");
+		// printf("Enter left\n");
 		vars->player->ang += -RS;
 		if (vars->player->ang < 0)
 			vars->player->ang = 6.2832 + vars->player->ang;
 	}
 	if (keycode == K_RIGHT)
 	{
-		printf("Enter right\n");
+		// printf("Enter right\n");
 		vars->player->ang += RS;
 		if (vars->player->ang > 6.2832)
 			vars->player->ang = vars->player->ang - 6.2832;
@@ -54,7 +54,7 @@ void	key_left_right(t_mlx *vars, int keycode)
 	else
 		vars->side_tex = &vars->parsing->we_texture;
 
-	printf("player angle rad-> [%f]\n", vars->player->ang);
+	// printf("player angle rad-> [%f]\n", vars->player->ang);
 }
 int	input_handling(int keycode, t_mlx *vars)
 {

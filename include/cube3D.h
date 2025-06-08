@@ -28,7 +28,7 @@
 # define W_WIDTH 1920
 # define W_HEIGHT 1080
 
-#define FOV (M_PI / 4) // 45°
+#define FOV 1.0472
 # define MS 0.08
 # define RS 0.06
 
