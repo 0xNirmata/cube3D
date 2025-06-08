@@ -34,7 +34,6 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 	unsigned int color;
 
 	lineHeight = (int)(W_HEIGHT / mlx->ray->wall_dist);
-
 	drawStart = -lineHeight / 2 + W_HEIGHT / 2;
 	if (drawStart < 0)
 		drawStart = 0;
@@ -113,21 +112,21 @@ void	dda(t_mlx *mlx)
 			mlx->ray->hit = 1;
 	}
 	if (mlx->ray->side == 0)
-		mlx->ray->wall_dist = (mlx->ray->map_pos[0] - mlx->ray->pos[0]
-				+ (1 - mlx->ray->step[0]) / 2) / mlx->ray->dir[0];
-	else
+	mlx->ray->wall_dist = (mlx->ray->map_pos[0] - mlx->ray->pos[0]
+		+ (1 - mlx->ray->step[0]) / 2) / mlx->ray->dir[0];
+		else
 		mlx->ray->wall_dist = (mlx->ray->map_pos[1] - mlx->ray->pos[1]
-				+ (1 - mlx->ray->step[1]) / 2) / mlx->ray->dir[1];
-}
-
+			+ (1 - mlx->ray->step[1]) / 2) / mlx->ray->dir[1];
+		}
+		
 void send_ray(t_mlx *mlx, int x)
-{
+		{
 	t_player *player = mlx->player;
 
 	double camera_x;
 	camera_x = 2.0 * x / (double)W_WIDTH - 1;
-	mlx->ray->pos[0] = player->pos[0];
-	mlx->ray->pos[1] = player->pos[1];
+	mlx->ray->pos[1] = player->pos[0];
+	mlx->ray->pos[0] = player->pos[1];
 
 	// Rayon dans le monde (selon angle + FOV)
 	mlx->ray->dir[0] = cos(player->ang + camera_x * FOV);
