@@ -111,13 +111,14 @@ void send_ray(t_mlx *mlx, int x)
 	t_player *player = mlx->player;
 
 	double camera_x;
-	camera_x = 2.0 * x / (double)W_WIDTH - 1;
+	double aspect_ratio = (double)W_WIDTH / (double)W_HEIGHT;
+	
+	camera_x = (2.0 * x / (double)W_WIDTH - 1) * aspect_ratio;
 	mlx->ray->pos[1] = player->pos[0];
 	mlx->ray->pos[0] = player->pos[1];
 
-	// Rayon dans le monde (selon angle + FOV)
-    mlx->ray->dir[0] = cos(player->ang) + camera_x * cos(player->ang + (M_PI /2)) * tan(FOV/2);
-    mlx->ray->dir[1] = sin(player->ang) + camera_x * sin(player->ang + (M_PI /2)) * tan(FOV/2);
+	mlx->ray->dir[0] = cos(player->ang) + camera_x * cos(player->ang + (M_PI / 2)) * tan(FOV / 2);
+	mlx->ray->dir[1] = sin(player->ang) + camera_x * sin(player->ang + (M_PI / 2)) * tan(FOV / 2);
 	
 	// Map position actuelle
 	mlx->ray->map_pos[0] = (int)mlx->ray->pos[0];
