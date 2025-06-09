@@ -12,6 +12,7 @@
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <sys/time.h>
 # include <unistd.h>
 
 /* COLOR */
@@ -28,7 +29,7 @@
 # define W_WIDTH 1920
 # define W_HEIGHT 1080
 
-# define FOV 1.0472
+# define FOV 0.9
 # define MS 0.08
 # define RS 0.06
 
@@ -141,6 +142,7 @@ typedef struct s_mlx
 	t_ray			*ray;
 	t_texture		*front_tex;
 	t_texture		*side_tex;
+	int				fps;
 }					t_mlx;
 
 /** INIT */
@@ -181,9 +183,9 @@ int					fill_colors_table(int fd, t_texture *tex);
 unsigned int		str_to_ulong(char *str, char *hextab);
 
 /* RENDER */
-void				render_frame(t_mlx *vars, t_parsing *data);
+int					render_frame(t_mlx *vars);
 void				raycasting(t_mlx *vars);
-void				fill_background(t_mlx *vars, t_parsing *data);
+void				fill_background(t_mlx *vars);
 void				init_player_angle(t_mlx *vars, t_parsing *data,
 						t_player *player);
 

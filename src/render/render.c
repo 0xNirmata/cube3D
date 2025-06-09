@@ -1,6 +1,6 @@
 #include "cube3D.h"
 
-void	fill_background(t_mlx *vars, t_parsing *data)
+void	fill_background(t_mlx *vars)
 {
 	// int	x;
 	// int	y;
@@ -19,7 +19,6 @@ void	fill_background(t_mlx *vars, t_parsing *data)
 	vars->parsing->we_texture.img->img_buff = mlx_get_data_addr(vars->parsing->we_texture.img->img, &vars->parsing->we_texture.img->bpp, &vars->parsing->we_texture.img->line_len, &vars->parsing->we_texture.img->endian);
 	// y = 0;
 
-	(void)data;
 	// while (y < W_HEIGHT)
 	// {
 	// 	x = 0;
@@ -39,9 +38,32 @@ void	fill_background(t_mlx *vars, t_parsing *data)
 	// mlx_destroy_image(vars->mlx, vars->img->img);
 }
 
-void	render_frame(t_mlx *vars, t_parsing *data)
+int	render_frame(t_mlx		*vars)
 {
-	fill_background(vars, data);
+	static int counter = 0;
+	struct timeval tv;
+	static time_t last_sec = 0;
+	time_t curtime;
+	static char *str = NULL;
+	char *tmp;
+
+	gettimeofday(&tv, NULL);
+	curtime = tv.tv_sec;
+
+	if (last_sec == 0 || curtime > last_sec)
+	{
+		vars->fps = counter;
+		free(str);
+		tmp = ft_itoa(vars->fps);
+		str = ft_strjoin("FPS : ", tmp);
+		free(tmp);
+		last_sec = curtime + 1;
+		counter = 0;
+	}
+	counter++;
+	fill_background(vars);
 	raycasting(vars);
+	mlx_string_put(vars->mlx, vars->win, 10, 20, 0xFFFFFF, str);
+	return (0);
 }
 

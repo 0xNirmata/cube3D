@@ -1,7 +1,7 @@
-SO ./textures/wall_brick.xpm
-WE ./textures/we.xpm
-EA ./textures/wall_green.xpm
-NO ./textures/wall_vegetal.xpm
+SO ./textures/wall1.xpm
+WE ./textures/wall3.xpm
+EA ./textures/wall_vegetal.xpm
+NO ./textures/wall5.xpm
 
 F 50,27,0
 C  92,67,89

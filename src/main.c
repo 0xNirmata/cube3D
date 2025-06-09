@@ -3,20 +3,21 @@
 int	main(int argc, char **argv)
 {
 	t_mlx		*vars;
-	t_parsing	data;
+	t_parsing	*data;
 
-	if (!verify_parsing(argc, argv, &data))
+	data = (t_parsing *)malloc(sizeof(t_parsing));
+	if (!verify_parsing(argc, argv, data))
 	{
 		printf("not parsing\n");
-		return (free_parsing(&data), 1);
+		return (free_parsing(data), 1);
 	}
-	init_vars(&vars, &data);
-	vars->parsing = &data;
+	init_vars(&vars, data);
+	vars->parsing = data;
 	init_window(vars);
 	setup_hooks(vars);
-	render_frame(vars, &data);
 	mlx_hook(vars->win, DestroyNotify, ButtonPressMask, exit_game, vars);
+	mlx_loop_hook(vars->mlx, render_frame, vars);
 	mlx_loop(vars->mlx);
-	free_parsing(&data);
+	free_parsing(data);
 	return (0);
 }
