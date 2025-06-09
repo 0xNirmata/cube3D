@@ -47,6 +47,7 @@ int	render_frame(t_mlx		*vars)
 	static char *str = NULL;
 	char *tmp;
 
+	update(vars);
 	gettimeofday(&tv, NULL);
 	curtime = tv.tv_sec;
 

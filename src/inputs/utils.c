@@ -4,7 +4,6 @@ int	update(t_mlx *vars)
 {
 	keys_up_down(vars);
 	key_left_right(vars);
-	render_frame(vars, vars->parsing);
 	return (0);
 }
 
@@ -68,5 +67,4 @@ void	setup_hooks(t_mlx *vars)
 
 	mlx_hook(vars->win, 2, 1L << 0, key_press, vars);
 	mlx_hook(vars->win, 3, 1L << 1, key_release, vars);
-	mlx_loop_hook(vars->mlx, update, vars);
 }
