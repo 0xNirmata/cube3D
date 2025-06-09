@@ -13,8 +13,8 @@ int	main(int argc, char **argv)
 	init_vars(&vars, &data);
 	vars->parsing = &data;
 	init_window(vars);
+	setup_hooks(vars);
 	render_frame(vars, &data);
-	mlx_hook(vars->win, KeyPress, KeyPressMask, input_handling, vars);
 	mlx_hook(vars->win, DestroyNotify, ButtonPressMask, exit_game, vars);
 	mlx_loop(vars->mlx);
 	free_parsing(&data);

@@ -1,11 +1,11 @@
 #include "cube3D.h"
 
-void	keys_up_down(t_mlx *vars, int keycode)
+void	keys_up_down(t_mlx *vars)
 {
 	double	npos_x;
 	double	npos_y;
 
-	if (keycode == K_W || keycode == K_UP)
+	if (vars->keys->w || vars->keys->up)
 	{
 		npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
 		npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
@@ -16,7 +16,7 @@ void	keys_up_down(t_mlx *vars, int keycode)
 
 		}
 	}
-	else if (keycode == K_S || keycode == K_DOWN)
+	else if (vars->keys->s || vars->keys->down)
 	{
 		npos_y = vars->player->pos[0] - vars->player->dir[0] * MS;
 		npos_x = vars->player->pos[1] - vars->player->dir[1] * MS;
@@ -27,18 +27,18 @@ void	keys_up_down(t_mlx *vars, int keycode)
 		}
 	}
 }
-void	key_left_right(t_mlx *vars, int keycode)
+void	key_left_right(t_mlx *vars)
 {
 	// double	ndir_x;
 
-	if (keycode == K_LEFT)
+	if (vars->keys->a)
 	{
 		// printf("Enter left\n");
 		vars->player->ang += -RS;
 		if (vars->player->ang < 0)
 			vars->player->ang = 6.2832 + vars->player->ang;
 	}
-	if (keycode == K_RIGHT)
+	if (vars->keys->d)
 	{
 		// printf("Enter right\n");
 		vars->player->ang += RS;
@@ -55,13 +55,4 @@ void	key_left_right(t_mlx *vars, int keycode)
 		vars->side_tex = &vars->parsing->we_texture;
 
 	// printf("player angle rad-> [%f]\n", vars->player->ang);
-}
-int	input_handling(int keycode, t_mlx *vars)
-{
-	if (keycode == K_Q || keycode == K_ESC)
-		exit_code(0, vars);
-	keys_up_down(vars, keycode);
-	key_left_right(vars, keycode);
-	render_frame(vars, vars->parsing);
-	return (0);
 }

@@ -5,6 +5,7 @@ OBJDIR = obj
 INCDIR = include
 
 # Source Files
+SRC_INPUTS	= inputs/inputs.c inputs/utils.c
 SRC_PARSING =   parsing/fill_datas.c parsing/check_datas.c \
 				parsing/check_datas_utils.c parsing/parsing_functions_utils.c parsing/value_existence.c \
 				parsing/check_map_validity.c parsing/check_map_utils.c parsing/map_validity.c utils.c parsing/rgb_convertion.c \
@@ -12,7 +13,7 @@ SRC_PARSING =   parsing/fill_datas.c parsing/check_datas.c \
 SRC_INIT = init.c
 SRC_RENDER = render/render.c render/raycasting.c
 SRC_WIN = window.c
-SRC = main.c window/$(SRC_WIN) $(SRC_RENDER) $(SRC_INIT) $(SRC_PARSING) inputs/inputs.c exit/exit.c
+SRC = main.c window/$(SRC_WIN) $(SRC_RENDER) $(SRC_INIT) $(SRC_PARSING) $(SRC_INPUTS) exit/exit.c
 OBJ = $(SRC:.c=.o)
 SRC := $(addprefix $(SRCDIR)/, $(SRC))
 OBJ := $(patsubst $(SRCDIR)/%, $(OBJDIR)/%, $(OBJ))

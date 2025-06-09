@@ -28,7 +28,7 @@
 # define W_WIDTH 1920
 # define W_HEIGHT 1080
 
-#define FOV 1.0472
+# define FOV 1.0472
 # define MS 0.08
 # define RS 0.06
 
@@ -104,6 +104,18 @@ typedef struct s_player
 	double			ang;
 }					t_player;
 
+typedef struct s_keys
+{
+	int				w;
+	int				s;
+	int				a;
+	int				d;
+	int				up;
+	int				down;
+	int				left;
+	int				right;
+}					t_keys;
+
 typedef struct s_ray
 {
 	int				hit;
@@ -125,6 +137,7 @@ typedef struct s_mlx
 	t_img			*img;
 	t_img			*walls;
 	t_player		*player;
+	t_keys			*keys;
 	t_ray			*ray;
 	t_texture		*front_tex;
 	t_texture		*side_tex;
@@ -139,6 +152,12 @@ void				init_window(t_mlx *vars);
 
 /** INPUTS */
 int					input_handling(int keycode, t_mlx *vars);
+void				setup_hooks(t_mlx *vars);
+int					key_release(int keycode, t_mlx *vars);
+int					key_press(int keycode, t_mlx *vars);
+int					update(t_mlx *vars);
+void				keys_up_down(t_mlx *vars);
+void				key_left_right(t_mlx *vars);
 
 /*PARSING*/
 int					verify_parsing(int argc, char **argv, t_parsing *data);
