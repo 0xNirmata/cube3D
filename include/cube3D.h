@@ -47,6 +47,8 @@
 # define K_RIGHT 65363
 # define K_LEFT 65361
 
+# define K_SPACE 32
+
 # define TEX_H 128
 # define TEX_W 128
 
@@ -65,6 +67,8 @@ typedef struct s_img
 	int				bpp;
 	int				endian;
 	int				pixel;
+	int				height;
+	int				width;
 }					t_img;
 
 typedef struct s_texture
@@ -80,6 +84,8 @@ typedef struct s_texture
 
 typedef struct s_parsing
 {
+	int				map_height;
+	int				map_width;
 	char			**map;
 	char			*no;
 	char			*so;
@@ -137,12 +143,20 @@ typedef struct s_mlx
 	t_parsing		*parsing;
 	t_img			*img;
 	t_img			*walls;
+	t_img			*weapon1;
+	t_img			*weapon2;
+	t_img			*weapon3;
+	t_img			*weapon4;
+	t_img			*weapon5;
+	t_img			*cur_weapon;
 	t_player		*player;
 	t_keys			*keys;
 	t_ray			*ray;
 	t_texture		*front_tex;
 	t_texture		*side_tex;
 	int				fps;
+	time_t			shoot_time;
+	int				weapon_frame_id;
 }					t_mlx;
 
 /** INIT */
@@ -181,6 +195,7 @@ int					check_char_in_map(char **tab);
 unsigned int		rgb_to_hex(int r, int g, int b);
 int					fill_colors_table(int fd, t_texture *tex);
 unsigned int		str_to_ulong(char *str, char *hextab);
+void				define_map_borders(t_parsing *data);
 
 /* RENDER */
 int					render_frame(t_mlx *vars);
@@ -188,6 +203,7 @@ void				raycasting(t_mlx *vars);
 void				fill_background(t_mlx *vars);
 void				init_player_angle(t_mlx *vars, t_parsing *data,
 						t_player *player);
+void				render_weapon(t_mlx *vars);
 
 /*FREE*/
 void				*smalloc(t_mlx *vars, size_t bits);

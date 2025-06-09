@@ -52,3 +52,16 @@ int	is_valid_color_tab(char **tab)
 	}
 	return (1);
 }
+
+void	define_map_borders(t_parsing *data)
+{
+	int i;
+	
+	i = 0;
+	while (data->map[i])
+	{
+		i++;
+	}
+	data->map_width = ft_strlen(data->map[0]);
+	data->map_height = i;
+}

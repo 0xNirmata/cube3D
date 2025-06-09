@@ -56,6 +56,13 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 	*vars = (t_mlx *)smalloc(*vars, sizeof(t_mlx));
 	(*vars)->img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->walls = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon1 = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon2 = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon3 = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon4 = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon5 = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->weapon_frame_id = -1;
+
 	(*vars)->player = (t_player *)smalloc(*vars, sizeof(t_player));
 	(*vars)->parsing = parsing;
 	(*vars)->ray = (t_ray *)smalloc(*vars, sizeof(t_ray));
@@ -64,11 +71,13 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 	(*vars)->parsing->so_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->ea_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->we_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	
 	tab = alloc_biggest_line((*vars)->parsing->map, '1');
 	fill_new_map(tab, (*vars)->parsing->map);
 	ft_freetab((*vars)->parsing->map, 1);
 	(*vars)->parsing->map = tab;
 	printtab((*vars)->parsing->map);
+	define_map_borders((*vars)->parsing);
 	printf("\n\n");
 	get_player_pos((*vars)->parsing->map, (*vars)->player->pos,
 		(*vars)->player->dir);

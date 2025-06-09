@@ -123,6 +123,7 @@ int	fill_color_struct(t_list *list, t_texture *tex)
 		tmp = tmp->next;
 	}
 	create_color_tab(list, tex);
+	ft_lstclear(&list, free);
 	return (1);
 }
 

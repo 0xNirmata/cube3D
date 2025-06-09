@@ -1,15 +1,5 @@
 #include "cube3D.h"
 
-int len_map_height(char **tab)
-{
-	int i = 0;
-
-	while (tab[i])
-	{
-		i++;
-	}
-	return (i);
-}
 unsigned int	get_pixel_color(int x, int y, t_mlx *mlx)
 {
 	int		color;
@@ -87,10 +77,8 @@ void	dda(t_mlx *mlx)
 			mlx->ray->map_pos[1] += mlx->ray->step[1];
 			mlx->ray->side = 1;
 		}
-		int map_width = ft_strlen(mlx->parsing->map[0]);
-		int map_height = len_map_height(mlx->parsing->map);
-		if (mlx->ray->map_pos[1] < 0 || mlx->ray->map_pos[1] >= map_height
-			|| mlx->ray->map_pos[0] < 0 || mlx->ray->map_pos[0] >= map_width)
+		if (mlx->ray->map_pos[1] < 0 || mlx->ray->map_pos[1] >= mlx->parsing->map_height
+			|| mlx->ray->map_pos[0] < 0 || mlx->ray->map_pos[0] >= mlx->parsing->map_width)
 		{
 			mlx->ray->hit = 1;
 			return;
@@ -199,6 +187,7 @@ void	raycasting(t_mlx *vars)
 		calculate_wall_height(vars, x, pixel_tab_pos);
 		x++;
 	}
+	render_weapon(vars);
 	mlx_put_image_to_window(vars->mlx, vars->win, vars->walls->img, 0, 0);
 	mlx_destroy_image(vars->mlx, vars->walls->img);
 }

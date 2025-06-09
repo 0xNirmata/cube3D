@@ -15,6 +15,7 @@ int	main(int argc, char **argv)
 	vars->parsing = data;
 	init_window(vars);
 	setup_hooks(vars);
+	fill_background(vars);
 	mlx_hook(vars->win, DestroyNotify, ButtonPressMask, exit_game, vars);
 	mlx_loop_hook(vars->mlx, render_frame, vars);
 	mlx_loop(vars->mlx);
