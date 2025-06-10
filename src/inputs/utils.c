@@ -1,12 +1,5 @@
 #include "cube3D.h"
 
-int	update(t_mlx *vars)
-{
-	keys_up_down(vars);
-	key_left_right(vars);
-	return (0);
-}
-
 int	key_press(int keycode, t_mlx *vars)
 {
 	if (keycode == K_W)
@@ -25,12 +18,8 @@ int	key_press(int keycode, t_mlx *vars)
 		vars->keys->left = 1;
 	else if (keycode == K_RIGHT)
 		vars->keys->right = 1;
-	else if (keycode == K_SPACE)
-		vars->weapon_frame_id = 2;
 	else if (keycode == K_ESC)
-	{
 		exit_code(0, vars);
-	}
 	return (0);
 }
 
@@ -55,6 +44,13 @@ int	key_release(int keycode, t_mlx *vars)
 	return (0);
 }
 
+int	update(t_mlx *vars)
+{
+	keys_up_down(vars);
+	key_left_right(vars);
+	return (0);
+}
+
 void	setup_hooks(t_mlx *vars)
 {
 	vars->keys = malloc(sizeof(t_keys));
@@ -68,7 +64,7 @@ void	setup_hooks(t_mlx *vars)
 	vars->keys->down = 0;
 	vars->keys->left = 0;
 	vars->keys->right = 0;
-
 	mlx_hook(vars->win, 2, 1L << 0, key_press, vars);
 	mlx_hook(vars->win, 3, 1L << 1, key_release, vars);
+	mlx_loop_hook(vars->mlx, update, vars);
 }
