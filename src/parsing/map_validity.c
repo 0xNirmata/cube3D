@@ -21,6 +21,10 @@ void	print_datas(t_parsing *data)
 
 void	init_datas(t_parsing *data)
 {
+	data->no_texture.pixel_color = NULL;
+	data->so_texture.pixel_color = NULL;
+	data->ea_texture.pixel_color = NULL;
+	data->we_texture.pixel_color = NULL;
 	data->no = NULL;
 	data->we = NULL;
 	data->so = NULL;
@@ -79,7 +83,6 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 		printf(BRED "[ERROR] Map has invalid datas!\n" RESET);
 		return (0);
 	}
-
 	if (!check_map_content(data))
 	{
 		printf(BRED "INVALID MAP !\n" RESET);

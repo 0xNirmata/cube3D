@@ -30,11 +30,9 @@ int	is_valid_color_tab(char **tab)
 {
 	int	i;
 	int	value;
-	printf("came here %d\n", tab_size(tab));
 
 	if (tab_size(tab) != 3)
 		return (0);
-
 	i = 0;
 	while (tab[i])
 	{
@@ -55,8 +53,8 @@ int	is_valid_color_tab(char **tab)
 
 void	define_map_borders(t_parsing *data)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	while (data->map[i])
 	{

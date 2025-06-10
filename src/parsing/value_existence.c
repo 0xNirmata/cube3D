@@ -1,6 +1,7 @@
 #include "cube3D.h"
 
-static int	is_value_exist(char **data_str, char *line, int *data_infos, int iscf)
+static int	is_value_exist(char **data_str, char *line, int *data_infos,
+		int iscf)
 {
 	if (*data_str != NULL)
 	{

@@ -2,7 +2,7 @@
 
 static int	check_textures_files(t_parsing *data)
 {
-	int		fd;
+	int	fd;
 
 	fd = open(data->no, O_RDONLY);
 	if (fd == -1 || !fill_colors_table(fd, &data->no_texture))
@@ -46,7 +46,7 @@ static int	check_fc_colors(t_parsing *data)
 	data->f_color = rgb_to_hex(ft_atoi(splitted_f[0]), ft_atoi(splitted_f[1]),
 			ft_atoi(splitted_f[2]));
 	ft_freetab(splitted_f, 1);
-	splitted_c = ft_split(data->c + 2, ',');
+	splitted_c = ft_split(data->c, ',');
 	if (!is_valid_color_tab(splitted_c))
 		return (ft_freetab(splitted_c, 1), 0);
 	data->c_color = rgb_to_hex(ft_atoi(splitted_c[0]), ft_atoi(splitted_c[1]),
@@ -62,7 +62,6 @@ int	check_datas(t_parsing *data)
 		printf("texture files are invalid\n");
 		return (0);
 	}
-
 	if (!check_fc_colors(data))
 		return (0);
 	return (1);

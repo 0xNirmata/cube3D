@@ -34,4 +34,5 @@ void	free_parsing(t_parsing *data)
 		ft_freetab(data->map, 1);
 	if (data->list)
 		ft_lstclear(&data->list, free);
+	free(data);
 }

@@ -1,65 +1,16 @@
 #include "cube3D.h"
 
-void	printlist(t_list *list)
-{
-	t_list	*tmp;
+// void	printlist(t_list *list)
+// {
+// 	t_list	*tmp;
 
-	tmp = list;
-	while (tmp)
-	{
-		printf("%s", (char *)tmp->content);
-		tmp = tmp->next;
-	}
-}
-
-int	fill_xpm_infos(t_list *list, t_texture *tex)
-{
-	char	**splited;
-	int		i;
-
-	splited = ft_split((char *)list->content + 1, ' ');
-	i = 0;
-	while (splited[i])
-	{
-		if (!is_str_num(splited[i]) && splited[i + 1] != NULL)
-			return (ft_freetab(splited, 1), 0);
-		i++;
-	}
-	if (i - 1 != 4)
-		return (ft_freetab(splited, 1), 0);
-	tex->width = ft_atoi(splited[0]);
-	tex->height = ft_atoi(splited[1]);
-	tex->cpp = ft_atoi(splited[3]);
-	return (ft_freetab(splited, 1), 1);
-}
-
-void	split_every_cpp(char *str, t_texture *tex, int y)
-{
-	int		i;
-	int		pos;
-	char	*hex;
-	t_color	*tmp;
-
-	i = 1;
-	pos = 0;
-	while (i < (tex->cpp * 128) + 1)
-	{
-		tmp = tex->pixel_color;
-		hex = ft_substr(str + i, 0, tex->cpp);
-		while (tmp)
-		{
-			if (ft_strcmp(tmp->letters, hex) == 0)
-			{
-				tex->colors_hex_tab[y][pos] = tmp->hex_value;
-				pos++;
-				break ;
-			}
-			tmp = tmp->next;
-		}
-		free(hex);
-		i += tex->cpp;
-	}
-}
+// 	tmp = list;
+// 	while (tmp)
+// 	{
+// 		printf("%s", (char *)tmp->content);
+// 		tmp = tmp->next;
+// 	}
+// }
 
 void	create_color_tab(t_list *list, t_texture *tex)
 {
@@ -94,39 +45,47 @@ t_color	*color_new(char *letters, unsigned long hex_value)
 	return (container);
 }
 
-int	fill_color_struct(t_list *list, t_texture *tex)
+void	manage_temporary_struct(t_texture *tex, t_list *tmp)
 {
-	t_list	*tmp;
-	t_color	*clr_ptr;
-	t_color	*new_color;
-	char *letters;
-	unsigned long hex;
+	t_color			*new_color;
+	unsigned long	hex;
 
-	clr_ptr = NULL;
-	tmp = list;
-	if (!list || !fill_xpm_infos(tmp, tex))
-		return (0);
-	clr_ptr = color_new(NULL, 0);
 	while (tmp)
 	{
 		if (ft_strncmp((char *)tmp->content + 1 + tex->cpp, " c #", 4) == 0)
 		{
-			letters = ft_substr((char *)tmp->content, 1, tex->cpp);
-			hex = str_to_ulong((char *)tmp->content + 1 + tex->cpp + 4, "0123456789ABCDEF");
-			new_color = color_new(letters, hex);
+			hex = str_to_ulong((char *)tmp->content + 1 + tex->cpp + 4,
+					"0123456789ABCDEF");
 			if (!tex->pixel_color)
+			{
+				new_color = color_new(ft_substr((char *)tmp->content, 1,
+							tex->cpp), hex);
 				tex->pixel_color = new_color;
+			}
 			else
-				clr_ptr->next = new_color;
-			clr_ptr = new_color;
+			{
+				new_color->next = color_new(ft_substr((char *)tmp->content, 1,
+							tex->cpp), hex);
+				new_color = new_color->next;
+			}
 		}
 		tmp = tmp->next;
 	}
-	create_color_tab(list, tex);
-	ft_lstclear(&list, free);
-	return (1);
 }
 
+int	fill_color_struct(t_list *list, t_texture *tex)
+{
+	t_list	*tmp;
+
+	tmp = list;
+	if (!list || !fill_xpm_infos(tmp, tex))
+		return (0);
+	manage_temporary_struct(tex, tmp);
+	create_color_tab(list, tex);
+	ft_lstclear(&list, free);
+	free_color_list(&tex->pixel_color);
+	return (1);
+}
 
 int	fill_colors_table(int fd, t_texture *tex)
 {

@@ -1,31 +1,5 @@
 #include "cube3D.h"
 
-unsigned int	get_pixel_color(int x, int y, t_mlx *mlx)
-{
-	int		color;
-
-	if (x < 0 || x >= 128 || y < 0 || y >= 128)
-	{
-		printf("yes hors limite\n");
-		return (0xFF00FF);
-	}
-	if (mlx->ray->side == 0)
-	{
-		if (mlx->ray->dir[0] > 0)
-			color =  mlx->parsing->ea_texture.colors_hex_tab[y][x];
-		else
-			color =  mlx->parsing->we_texture.colors_hex_tab[y][x];
-	}
-	else
-	{
-		if (mlx->ray->dir[1] > 0)
-			color =  mlx->parsing->so_texture.colors_hex_tab[y][x];
-		else
-			color =  mlx->parsing->no_texture.colors_hex_tab[y][x];
-	}
-	return (color);
-}
-
 void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 {
 	int y;
@@ -45,7 +19,6 @@ void calculate_wall_height(t_mlx *mlx, int x, int tex_x)
 	if (drawEnd >= W_HEIGHT)
 		drawEnd = W_HEIGHT;
 	step = (double)TEX_H / lineHeight;
-	// printf("step = %f , %d %d, %f\n", step, TEX_H, lineHeight, (double)(TEX_H / lineHeight));
 	tex_pos = ((double)(drawStart - W_HEIGHT / 2 + lineHeight / 2)) * step;
 	y = drawStart;
 	while (y < drawEnd)
@@ -151,14 +124,11 @@ void send_ray(t_mlx *mlx, int x)
 void	raycasting(t_mlx *vars)
 {
 	int x;
+	int y;
 	int pixel_tab_pos;
 	double wall_hit_pos;
 
-	vars->walls->img = mlx_new_image(vars->mlx, W_WIDTH, W_HEIGHT);
-	vars->walls->img_buff = mlx_get_data_addr(vars->walls->img, &vars->walls->bpp, &vars->walls->line_len, &vars->walls->endian);
-
-	x = 0;
-	int y = 0;
+	y = 0;
 	while (y < W_HEIGHT)
 	{
 		x = 0;
@@ -189,26 +159,4 @@ void	raycasting(t_mlx *vars)
 	}
 	render_weapon(vars);
 	mlx_put_image_to_window(vars->mlx, vars->win, vars->walls->img, 0, 0);
-	mlx_destroy_image(vars->mlx, vars->walls->img);
-}
-
-void	init_player_angle(t_mlx *vars, t_parsing *data, t_player *player)
-{
-	if (data->spawn_orientation == 'S')
-		player->ang = 3 * (M_PI / 2);  // 270°
-	if (data->spawn_orientation == 'N')
-		player->ang = (M_PI / 2);      // 90°
-	if (data->spawn_orientation == 'E')
-		player->ang = 0;
-	if (data->spawn_orientation == 'W')
-		player->ang = M_PI;        // 180°
-
-	if (vars->player->ang > 3.14)
-		vars->front_tex = &vars->parsing->no_texture;
-	else
-		vars->front_tex = &vars->parsing->so_texture;
-	if (vars->player->ang >=  1.57 && vars->player->ang <= 4.71)
-		vars->side_tex = &vars->parsing->ea_texture;
-	else
-		vars->side_tex = &vars->parsing->we_texture;	
 }

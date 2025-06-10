@@ -28,7 +28,9 @@ int	key_press(int keycode, t_mlx *vars)
 	else if (keycode == K_SPACE)
 		vars->weapon_frame_id = 2;
 	else if (keycode == K_ESC)
+	{
 		exit_code(0, vars);
+	}
 	return (0);
 }
 

@@ -141,13 +141,12 @@ typedef struct s_mlx
 	void			*mlx;
 	void			*win;
 	t_parsing		*parsing;
-	t_img			*img;
 	t_img			*walls;
-	t_img			*weapon1;
-	t_img			*weapon2;
-	t_img			*weapon3;
-	t_img			*weapon4;
-	t_img			*weapon5;
+	t_img			*wp1;
+	t_img			*wp2;
+	t_img			*wp3;
+	t_img			*wp4;
+	t_img			*wp5;
 	t_img			*cur_weapon;
 	t_player		*player;
 	t_keys			*keys;
@@ -157,6 +156,7 @@ typedef struct s_mlx
 	int				fps;
 	time_t			shoot_time;
 	int				weapon_frame_id;
+	char			*last_fps_str;
 }					t_mlx;
 
 /** INIT */
@@ -196,11 +196,14 @@ unsigned int		rgb_to_hex(int r, int g, int b);
 int					fill_colors_table(int fd, t_texture *tex);
 unsigned int		str_to_ulong(char *str, char *hextab);
 void				define_map_borders(t_parsing *data);
+unsigned int		get_pixel_color(int x, int y, t_mlx *mlx);
+int					fill_xpm_infos(t_list *list, t_texture *tex);
+void				split_every_cpp(char *str, t_texture *tex, int y);
 
 /* RENDER */
 int					render_frame(t_mlx *vars);
 void				raycasting(t_mlx *vars);
-void				fill_background(t_mlx *vars);
+void				init_all_img(t_mlx *vars);
 void				init_player_angle(t_mlx *vars, t_parsing *data,
 						t_player *player);
 void				render_weapon(t_mlx *vars);
@@ -209,6 +212,8 @@ void				render_weapon(t_mlx *vars);
 void				*smalloc(t_mlx *vars, size_t bits);
 char				**ft_freetab(char **tab, int is_malloc);
 void				free_parsing(t_parsing *data);
+void				free_all(t_mlx *vars);
+void				free_color_list(t_color **lst);
 
 /** EXIT */
 int					exit_game(t_mlx *vars);
