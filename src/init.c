@@ -90,6 +90,7 @@ static void	allocate_structures(t_mlx **vars, t_parsing *parsing)
 	(*vars)->parsing->so_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->ea_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->we_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->last_fps_str = NULL;
 }
 
 void	init_vars(t_mlx **vars, t_parsing *parsing)

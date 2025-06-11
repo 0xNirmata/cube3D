@@ -29,39 +29,50 @@ static void	check_weapon_frame(t_mlx *vars, int *frame_count)
 		vars->cur_weapon = vars->wp1;
 }
 
-void render_crosshair(t_mlx *vars)
+void	draw_horizontal_crosshair(t_mlx *vars)
 {
-    int center_x = W_WIDTH / 2;
-    int center_y = W_HEIGHT / 2;
-    int size = 10; // taille des bras du crosshair en pixels
-    int thickness = 1; // épaisseur des lignes
-    unsigned int color = 0xFFFFFF; // blanc, format 0xRRGGBB
+	int				x;
+	int				y;
+	unsigned int	color;
 
-    // Ligne horizontale
-    for (int dx = -size; dx <= size; dx++)
-    {
-        for (int t = 0; t < thickness; t++)
-        {
-            int x = center_x + dx;
-            int y = center_y + t;
-            if (x >= 0 && x < W_WIDTH && y >= 0 && y < W_HEIGHT)
-                *(unsigned int *)(vars->walls->img_buff + y * vars->walls->line_len + x * (vars->walls->bpp / 8)) = color;
-        }
-    }
-
-    // Ligne verticale
-    for (int dy = -size; dy <= size; dy++)
-    {
-        for (int t = 0; t < thickness; t++)
-        {
-            int x = center_x + t;
-            int y = center_y + dy;
-            if (x >= 0 && x < W_WIDTH && y >= 0 && y < W_HEIGHT)
-                *(unsigned int *)(vars->walls->img_buff + y * vars->walls->line_len + x * (vars->walls->bpp / 8)) = color;
-        }
-    }
+	y = 0;
+	color = 0x0FFFFFFFF;
+	while (y < 3)
+	{
+		x = 0;
+		while (x < 30)
+		{
+			*(unsigned int *)(vars->walls->img_buff + ((y + W_HEIGHT / 2) - 15)
+					* vars->walls->line_len + ((x + W_WIDTH / 2) - 17)
+					* (vars->walls->bpp / 8)) = color;
+			x++;
+		}
+		y++;
+	}
 }
 
+void	render_crosshair(t_mlx *vars)
+{
+	int				x;
+	int				y;
+	unsigned int	color;
+
+	y = 0;
+	color = 0x0FFFFFFFF;
+	while (y < 30)
+	{
+		x = 0;
+		while (x < 3)
+		{
+			*(unsigned int *)(vars->walls->img_buff + ((y + W_HEIGHT / 2) - 30)
+					* vars->walls->line_len + ((x + W_WIDTH / 2) - 3)
+					* (vars->walls->bpp / 8)) = color;
+			x++;
+		}
+		y++;
+	}
+	draw_horizontal_crosshair(vars);
+}
 
 void	render_weapon(t_mlx *vars)
 {
@@ -72,8 +83,8 @@ void	render_weapon(t_mlx *vars)
 	static int		frame_count = 0;
 
 	check_weapon_frame(vars, &frame_count);
-	y = 0;
-	while (y < vars->cur_weapon->height)
+	y = -1;
+	while (++y < vars->cur_weapon->height)
 	{
 		x = 0;
 		while (x < vars->cur_weapon->width)
@@ -88,7 +99,6 @@ void	render_weapon(t_mlx *vars)
 						* (vars->walls->bpp / 8)) = color;
 			x++;
 		}
-		y++;
 	}
 	render_crosshair(vars);
 }

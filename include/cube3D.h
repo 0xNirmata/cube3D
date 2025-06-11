@@ -196,7 +196,6 @@ unsigned int		rgb_to_hex(int r, int g, int b);
 int					fill_colors_table(int fd, t_texture *tex);
 unsigned int		str_to_ulong(char *str, char *hextab);
 void				define_map_borders(t_parsing *data);
-unsigned int		get_pixel_color(int x, int y, t_mlx *mlx);
 int					fill_xpm_infos(t_list *list, t_texture *tex);
 void				split_every_cpp(char *str, t_texture *tex, int y);
 
@@ -205,7 +204,10 @@ int					render_frame(t_mlx *vars);
 void				raycasting(t_mlx *vars);
 void				init_all_img(t_mlx *vars);
 void				render_weapon(t_mlx *vars);
-
+void				calculate_vectors_dir(t_mlx *mlx, int x);
+void				calculate_wall_height(t_mlx *mlx, int x, int tex_x,
+						int line_height);
+						
 /*FREE*/
 void				*smalloc(t_mlx *vars, size_t bits);
 char				**ft_freetab(char **tab, int is_malloc);

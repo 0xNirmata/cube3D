@@ -39,5 +39,6 @@ void	free_all(t_mlx *vars)
 	free(vars->ray);
 	free(vars->player);
 	free(vars->keys);
-	free(vars->last_fps_str);
+	if (vars->last_fps_str)
+		free(vars->last_fps_str);
 }
