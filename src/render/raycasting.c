@@ -80,7 +80,7 @@ void send_ray(t_mlx *mlx, int x)
 
 	mlx->ray->dir[0] = cos(player->ang) + camera_x * cos(player->ang + (M_PI / 2)) * tan(FOV / 2);
 	mlx->ray->dir[1] = sin(player->ang) + camera_x * sin(player->ang + (M_PI / 2)) * tan(FOV / 2);
-	
+
 	// Map position actuelle
 	mlx->ray->map_pos[0] = (int)mlx->ray->pos[0];
 	mlx->ray->map_pos[1] = (int)mlx->ray->pos[1];

@@ -29,6 +29,40 @@ static void	check_weapon_frame(t_mlx *vars, int *frame_count)
 		vars->cur_weapon = vars->wp1;
 }
 
+void render_crosshair(t_mlx *vars)
+{
+    int center_x = W_WIDTH / 2;
+    int center_y = W_HEIGHT / 2;
+    int size = 10; // taille des bras du crosshair en pixels
+    int thickness = 1; // épaisseur des lignes
+    unsigned int color = 0xFFFFFF; // blanc, format 0xRRGGBB
+
+    // Ligne horizontale
+    for (int dx = -size; dx <= size; dx++)
+    {
+        for (int t = 0; t < thickness; t++)
+        {
+            int x = center_x + dx;
+            int y = center_y + t;
+            if (x >= 0 && x < W_WIDTH && y >= 0 && y < W_HEIGHT)
+                *(unsigned int *)(vars->walls->img_buff + y * vars->walls->line_len + x * (vars->walls->bpp / 8)) = color;
+        }
+    }
+
+    // Ligne verticale
+    for (int dy = -size; dy <= size; dy++)
+    {
+        for (int t = 0; t < thickness; t++)
+        {
+            int x = center_x + t;
+            int y = center_y + dy;
+            if (x >= 0 && x < W_WIDTH && y >= 0 && y < W_HEIGHT)
+                *(unsigned int *)(vars->walls->img_buff + y * vars->walls->line_len + x * (vars->walls->bpp / 8)) = color;
+        }
+    }
+}
+
+
 void	render_weapon(t_mlx *vars)
 {
 	int				i;
@@ -56,4 +90,5 @@ void	render_weapon(t_mlx *vars)
 		}
 		y++;
 	}
+	render_crosshair(vars);
 }

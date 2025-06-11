@@ -49,24 +49,28 @@ void	get_player_pos(char **map, double *pos, double *dir)
 	}
 }
 
-void	init_player_angle(t_mlx *vars, t_parsing *data, t_player *player)
+
+void	init_player_angle(t_parsing *data, t_player *player)
 {
 	if (data->spawn_orientation == 'S')
+	{
 		player->ang = 3 * (M_PI / 2);
+	}
 	if (data->spawn_orientation == 'N')
+	{
 		player->ang = (M_PI / 2);
+	}
 	if (data->spawn_orientation == 'E')
+	{
 		player->ang = 0;
+	}
 	if (data->spawn_orientation == 'W')
+	{
 		player->ang = M_PI;
-	if (vars->player->ang > 3.14)
-		vars->front_tex = &vars->parsing->no_texture;
-	else
-		vars->front_tex = &vars->parsing->so_texture;
-	if (vars->player->ang >= 1.57 && vars->player->ang <= 4.71)
-		vars->side_tex = &vars->parsing->ea_texture;
-	else
-		vars->side_tex = &vars->parsing->we_texture;
+	}
+	player->dir[0] = sin(player->ang);
+	player->dir[1] = cos(player->ang);
+	
 }
 
 static void	allocate_structures(t_mlx **vars, t_parsing *parsing)
@@ -100,5 +104,5 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 	define_map_borders((*vars)->parsing);
 	get_player_pos((*vars)->parsing->map, (*vars)->player->pos,
 		(*vars)->player->dir);
-	init_player_angle(*vars, parsing, (*vars)->player);
+	init_player_angle(parsing, (*vars)->player);
 }

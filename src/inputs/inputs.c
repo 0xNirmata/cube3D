@@ -21,8 +21,9 @@ void	print_map(t_mlx *vars)
 
 	if (vars->keys->w || vars->keys->up)
 	{
-		npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
-		npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
+		printf("dir 0 = %f\n", vars->player->dir[0]);
+	npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
+	npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
 		if (vars->parsing->map[(int)npos_y][(int)npos_x] != '1')
 		{
 			vars->player->pos[0] = npos_y;
@@ -32,6 +33,7 @@ void	print_map(t_mlx *vars)
 	}
 	else if (vars->keys->s || vars->keys->down)
 	{
+		printf("key down pressed\n");
 		npos_y = vars->player->pos[0] - vars->player->dir[0] * MS;
 		npos_x = vars->player->pos[1] - vars->player->dir[1] * MS;
 		if (vars->parsing->map[(int)npos_y][(int)npos_x] != '1')
@@ -76,7 +78,7 @@ void	keys_up_down(t_mlx *vars)
 
 void	key_left_right(t_mlx *vars)
 {
-	if (vars->keys->a || vars->keys->left)
+	if (vars->keys->a)
 	{
 		vars->player->ang -= RS;
 		if (vars->player->ang < 0)
@@ -88,8 +90,6 @@ void	key_left_right(t_mlx *vars)
 		if (vars->player->ang > 2 * M_PI)
 			vars->player->ang -= 2 * M_PI;
 	}
-	vars->player->dir[0] = cos(vars->player->ang);
-	vars->player->dir[1] = sin(vars->player->ang);
-	vars->player->plane[0] = -sin(vars->player->ang) * FOV;
-	vars->player->plane[1] = cos(vars->player->ang) * FOV;
+	vars->player->dir[0] = sin(vars->player->ang);
+	vars->player->dir[1] = cos(vars->player->ang);
 }

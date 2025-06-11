@@ -26,12 +26,12 @@
 # define BRED "\033[1;31m"
 
 # define W_NAME "cube3D"
-# define W_WIDTH 1920
-# define W_HEIGHT 1080
+# define W_WIDTH 2200
+# define W_HEIGHT 1200
 
 # define FOV 0.9
 # define MS 0.08
-# define RS 0.06
+# define RS 0.03
 
 //? KEYS
 # define K_Q 113
@@ -204,8 +204,6 @@ void				split_every_cpp(char *str, t_texture *tex, int y);
 int					render_frame(t_mlx *vars);
 void				raycasting(t_mlx *vars);
 void				init_all_img(t_mlx *vars);
-void				init_player_angle(t_mlx *vars, t_parsing *data,
-						t_player *player);
 void				render_weapon(t_mlx *vars);
 
 /*FREE*/
