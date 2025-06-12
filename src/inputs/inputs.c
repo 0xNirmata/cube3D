@@ -29,13 +29,13 @@ void	keys_up_down(t_mlx *vars)
 
 void	key_left_right(t_mlx *vars)
 {
-	if (vars->keys->a)
+	if (vars->keys->a || vars->keys->left)
 	{
 		vars->player->ang -= RS;
 		if (vars->player->ang < 0)
 			vars->player->ang += 2 * M_PI;
 	}
-	if (vars->keys->d)
+	if (vars->keys->d || vars->keys->right)
 	{
 		vars->player->ang += RS;
 		if (vars->player->ang > 2 * M_PI)

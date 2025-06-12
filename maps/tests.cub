@@ -3,8 +3,8 @@ WE ./textures/wall3.xpm
 EA ./textures/wall_vegetal.xpm
 NO ./textures/wall5.xpm
 
-F 0,0,0
-C 0,0,0
+C 51,255,255
+F 71,19,19
 
 11111111111
 10000000001

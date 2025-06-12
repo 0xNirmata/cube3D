@@ -31,7 +31,7 @@
 
 # define FOV 0.9
 # define MS 0.08
-# define RS 0.03
+# define RS 0.05
 
 //? KEYS
 # define K_Q 113
