@@ -49,7 +49,6 @@ void	get_player_pos(char **map, double *pos, double *dir)
 	}
 }
 
-
 void	init_player_angle(t_parsing *data, t_player *player)
 {
 	if (data->spawn_orientation == 'S')
@@ -70,7 +69,6 @@ void	init_player_angle(t_parsing *data, t_player *player)
 	}
 	player->dir[0] = sin(player->ang);
 	player->dir[1] = cos(player->ang);
-	
 }
 
 static void	allocate_structures(t_mlx **vars, t_parsing *parsing)

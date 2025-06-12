@@ -2,7 +2,7 @@
 
 void	free_color_list(t_color **lst)
 {
-	t_color *tmp;
+	t_color	*tmp;
 
 	tmp = *lst;
 	while (tmp)

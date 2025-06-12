@@ -207,7 +207,7 @@ void				render_weapon(t_mlx *vars);
 void				calculate_vectors_dir(t_mlx *mlx, int x);
 void				calculate_wall_height(t_mlx *mlx, int x, int tex_x,
 						int line_height);
-						
+
 /*FREE*/
 void				*smalloc(t_mlx *vars, size_t bits);
 char				**ft_freetab(char **tab, int is_malloc);

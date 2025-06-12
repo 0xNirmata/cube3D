@@ -5,7 +5,6 @@ int	exit_game(t_mlx *vars)
 	printf("\n\n\n CAME EXIT \n\n\n\n");
 	mlx_destroy_window(vars->mlx, vars->win);
 	mlx_destroy_display(vars->mlx);
-
 	free(vars->mlx);
 	free(vars);
 	printf("Fin de jeu\n");

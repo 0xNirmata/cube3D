@@ -7,13 +7,12 @@ void	keys_up_down(t_mlx *vars)
 
 	if (vars->keys->w || vars->keys->up)
 	{
-	npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
-	npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
+		npos_y = vars->player->pos[0] + vars->player->dir[0] * MS;
+		npos_x = vars->player->pos[1] + vars->player->dir[1] * MS;
 		if (vars->parsing->map[(int)npos_y][(int)npos_x] != '1')
 		{
 			vars->player->pos[0] = npos_y;
 			vars->player->pos[1] = npos_x;
-
 		}
 	}
 	else if (vars->keys->s || vars->keys->down)
@@ -27,6 +26,7 @@ void	keys_up_down(t_mlx *vars)
 		}
 	}
 }
+
 void	key_left_right(t_mlx *vars)
 {
 	if (vars->keys->a)
