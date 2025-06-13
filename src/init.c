@@ -53,11 +53,11 @@ void	init_player_angle(t_parsing *data, t_player *player)
 {
 	if (data->spawn_orientation == 'S')
 	{
-		player->ang = 3 * (M_PI / 2);
+		player->ang = (M_PI / 2);
 	}
 	if (data->spawn_orientation == 'N')
 	{
-		player->ang = (M_PI / 2);
+		player->ang = 3 * (M_PI / 2);
 	}
 	if (data->spawn_orientation == 'E')
 	{
@@ -97,6 +97,8 @@ void	init_vars(t_mlx **vars, t_parsing *parsing)
 
 	allocate_structures(vars, parsing);
 	tab = alloc_biggest_line((*vars)->parsing->map, '1');
+	if (!tab)
+		exit_code(1, (*vars));
 	fill_new_map(tab, (*vars)->parsing->map);
 	ft_freetab((*vars)->parsing->map, 1);
 	(*vars)->parsing->map = tab;

@@ -29,9 +29,9 @@
 # define W_WIDTH 2200
 # define W_HEIGHT 1200
 
-# define FOV 0.9
+# define FOV 0.8
 # define MS 0.08
-# define RS 0.05
+# define RS 0.035
 
 //? KEYS
 # define K_Q 113
@@ -107,7 +107,6 @@ typedef struct s_player
 {
 	double			pos[2];
 	double			dir[2];
-	double			plane[2];
 	double			ang;
 }					t_player;
 
@@ -151,8 +150,6 @@ typedef struct s_mlx
 	t_player		*player;
 	t_keys			*keys;
 	t_ray			*ray;
-	t_texture		*front_tex;
-	t_texture		*side_tex;
 	int				fps;
 	time_t			shoot_time;
 	int				weapon_frame_id;
@@ -167,17 +164,17 @@ void				get_player_pos(char **map, double *pos, double *dir);
 void				init_window(t_mlx *vars);
 
 /** INPUTS */
-int					input_handling(int keycode, t_mlx *vars);
 void				setup_hooks(t_mlx *vars);
 int					key_release(int keycode, t_mlx *vars);
 int					key_press(int keycode, t_mlx *vars);
 int					update(t_mlx *vars);
 void				keys_up_down(t_mlx *vars);
-void				key_left_right(t_mlx *vars);
+void				key_lr(t_mlx *vars);
+void				key_lr_cam(t_mlx *vars);
 
 /*PARSING*/
 int					verify_parsing(int argc, char **argv, t_parsing *data);
-int					fill_datas(t_parsing *data, int file);
+int					fill_datas(t_parsing *data, int file, int i);
 int					is_str_num(char *str);
 int					tab_size(char **tab);
 int					is_valid_color_tab(char **tab);

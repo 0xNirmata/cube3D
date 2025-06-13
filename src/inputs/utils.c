@@ -49,7 +49,8 @@ int	key_release(int keycode, t_mlx *vars)
 int	update(t_mlx *vars)
 {
 	keys_up_down(vars);
-	key_left_right(vars);
+	key_lr(vars);
+	key_lr_cam(vars);
 	return (0);
 }
 

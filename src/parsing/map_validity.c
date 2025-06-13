@@ -33,6 +33,7 @@ void	init_datas(t_parsing *data)
 	data->spawn_orientation = '\0';
 	data->c = NULL;
 	data->f = NULL;
+	data->list = NULL;
 }
 
 static int	open_map_file(t_parsing *data, char *file)
@@ -45,7 +46,7 @@ static int	open_map_file(t_parsing *data, char *file)
 		printf(BRED "[MAP FILE]: %s\n" RESET, strerror(errno));
 		return (0);
 	}
-	if (!fill_datas(data, fd))
+	if (!fill_datas(data, fd, 0))
 		return (0);
 	close(fd);
 	return (1);

@@ -20,6 +20,8 @@ char	**alloc_biggest_line(char **tab, char c)
 	while (++tmp < i + 2)
 	{
 		newtab[tmp] = malloc(sizeof(char) * (count + 2));
+		if (!newtab[tmp])
+			return (ft_freetab(newtab, 1), NULL);
 		ft_memset(newtab[tmp], c, count + 1);
 		newtab[tmp][count + 1] = '\0';
 	}

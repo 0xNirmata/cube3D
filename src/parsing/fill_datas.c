@@ -27,6 +27,8 @@ static int	fill_map(t_parsing *data, t_list *list, int pos)
 		tmp = tmp->next;
 	i = ft_lstsize(list);
 	data->map = (char **)malloc(sizeof(char *) * (i - pos + 1));
+	if (!data->map)
+		return (0);
 	i = -1;
 	while (tmp)
 	{
@@ -36,7 +38,7 @@ static int	fill_map(t_parsing *data, t_list *list, int pos)
 	data->map[i + 1] = NULL;
 	ft_lstclear(&list, free);
 	data->list = NULL;
-	return (0);
+	return (1);
 }
 
 int	check_line(char *line, t_list *list, int data_infos, int file)
@@ -67,15 +69,13 @@ int	check_line(char *line, t_list *list, int data_infos, int file)
 	return (1);
 }
 
-int	fill_datas(t_parsing *data, int file)
+int	fill_datas(t_parsing *data, int file, int i)
 {
 	char	*line;
 	int		data_infos;
-	int		i;
 	int		value;
 
 	data->list = ft_lstnew(NULL);
-	i = 0;
 	data_infos = 0;
 	while (1)
 	{
@@ -92,5 +92,7 @@ int	fill_datas(t_parsing *data, int file)
 	}
 	if (data_infos != 6)
 		return (printf(BRED "[ERROR] some datas are missing !\n" RESET), 0);
-	return (fill_map(data, data->list, i + 1), 1);
+	if (!fill_map(data, data->list, i + 1))
+		return (0);
+	return (1);
 }
