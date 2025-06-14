@@ -14,31 +14,47 @@ void	free_color_list(t_color **lst)
 	}
 }
 
+void	free_img(t_mlx *vars, t_img *img)
+{
+	if (img != NULL && img->img != NULL)
+		mlx_destroy_image(vars->mlx, img->img);
+	if (img != NULL)
+		free(img);
+}
+
+void	tmp_free(t_mlx *vars)
+{
+	if (vars->ray != NULL)
+		free(vars->ray);
+	if (vars->player != NULL)
+		free(vars->player);
+	if (vars->keys != NULL)
+		free(vars->keys);
+}
+
 void	free_all(t_mlx *vars)
 {
-	mlx_destroy_image(vars->mlx, vars->walls->img);
-	free(vars->walls);
-	mlx_destroy_image(vars->mlx, vars->wp1->img);
-	free(vars->wp1);
-	mlx_destroy_image(vars->mlx, vars->wp2->img);
-	free(vars->wp2);
-	mlx_destroy_image(vars->mlx, vars->wp3->img);
-	free(vars->wp3);
-	mlx_destroy_image(vars->mlx, vars->wp4->img);
-	free(vars->wp4);
-	mlx_destroy_image(vars->mlx, vars->wp5->img);
-	free(vars->wp5);
-	mlx_destroy_image(vars->mlx, vars->parsing->no_texture.img->img);
-	free(vars->parsing->no_texture.img);
-	mlx_destroy_image(vars->mlx, vars->parsing->so_texture.img->img);
-	free(vars->parsing->so_texture.img);
-	mlx_destroy_image(vars->mlx, vars->parsing->ea_texture.img->img);
-	free(vars->parsing->ea_texture.img);
-	mlx_destroy_image(vars->mlx, vars->parsing->we_texture.img->img);
-	free(vars->parsing->we_texture.img);
-	free(vars->ray);
-	free(vars->player);
-	free(vars->keys);
+	if (vars->walls != NULL)
+		free_img(vars, vars->walls);
+	if (vars->wp1 != NULL)
+		free_img(vars, vars->wp1);
+	if (vars->wp2 != NULL)
+		free_img(vars, vars->wp2);
+	if (vars->wp3 != NULL)
+		free_img(vars, vars->wp3);
+	if (vars->wp4 != NULL)
+		free_img(vars, vars->wp4);
+	if (vars->wp5 != NULL)
+		free_img(vars, vars->wp5);
+	if (vars->parsing->no_texture.img != NULL)
+		free_img(vars, vars->parsing->no_texture.img);
+	if (vars->parsing->so_texture.img != NULL)
+		free_img(vars, vars->parsing->so_texture.img);
+	if (vars->parsing->ea_texture.img != NULL)
+		free_img(vars, vars->parsing->ea_texture.img);
+	if (vars->parsing->we_texture.img != NULL)
+		free_img(vars, vars->parsing->we_texture.img);
+	tmp_free(vars);
 	if (vars->last_fps_str)
 		free(vars->last_fps_str);
 }
