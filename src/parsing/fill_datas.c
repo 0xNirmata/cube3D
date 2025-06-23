@@ -85,7 +85,7 @@ int	fill_datas(t_parsing *data, int file, int i)
 			continue ;
 		if (value == 2 || !line)
 			break ;
-		if (!check_textures_orientation(data, line, &data_infos))
+		if (!split_values(data, line, &data_infos))
 			return (0);
 		if (data_infos < 6)
 			i++;

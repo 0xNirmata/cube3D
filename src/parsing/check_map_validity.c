@@ -82,11 +82,6 @@ int	check_map_content(t_parsing *data)
 	i = 0;
 	while (data->map[i])
 	{
-		if (!check_empty_line(data->map[i]))
-		{
-			printf(BRED "[ERROR] Found empty line inside map!\n" RESET);
-			return (0);
-		}
 		if (!is_str_num_player(data->map[i], data))
 			return (0);
 		i++;
@@ -95,7 +90,7 @@ int	check_map_content(t_parsing *data)
 		return (0);
 	if (data->spawn_orientation == '\0')
 	{
-		printf("No player spawn !\n");
+		printf("[ERROR] No player spawn !\n");
 		return (0);
 	}
 	return (flood_fill(data));

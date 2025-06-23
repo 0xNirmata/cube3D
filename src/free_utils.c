@@ -16,7 +16,7 @@ void	free_color_list(t_color **lst)
 
 void	free_img(t_mlx *vars, t_img *img)
 {
-	if (img != NULL && img->img != NULL)
+	if (img && img->img)
 		mlx_destroy_image(vars->mlx, img->img);
 	if (img != NULL)
 		free(img);
@@ -54,6 +54,34 @@ void	free_all(t_mlx *vars)
 		free_img(vars, vars->parsing->ea_texture.img);
 	if (vars->parsing->we_texture.img != NULL)
 		free_img(vars, vars->parsing->we_texture.img);
+	tmp_free(vars);
+	if (vars->last_fps_str)
+		free(vars->last_fps_str);
+	printf("Fin de jeu\n");
+}
+
+void	free_all_mlx_fail(t_mlx *vars)
+{
+	if (vars->walls != NULL)
+		free(vars->walls);
+	if (vars->wp1 != NULL)
+		free(vars->wp1);
+	if (vars->wp2 != NULL)
+		free(vars->wp2);
+	if (vars->wp3 != NULL)
+		free(vars->wp3);
+	if (vars->wp4 != NULL)
+		free(vars->wp4);
+	if (vars->wp5 != NULL)
+		free(vars->wp5);
+	if (vars->parsing->no_texture.img != NULL)
+		free(vars->parsing->no_texture.img);
+	if (vars->parsing->so_texture.img != NULL)
+		free(vars->parsing->so_texture.img);
+	if (vars->parsing->ea_texture.img != NULL)
+		free(vars->parsing->ea_texture.img);
+	if (vars->parsing->we_texture.img != NULL)
+		free(vars->parsing->we_texture.img);
 	tmp_free(vars);
 	if (vars->last_fps_str)
 		free(vars->last_fps_str);

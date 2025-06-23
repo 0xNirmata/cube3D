@@ -26,8 +26,8 @@
 # define BRED "\033[1;31m"
 
 # define W_NAME "cube3D"
-# define W_WIDTH 2200
-# define W_HEIGHT 1200
+# define W_WIDTH 1920
+# define W_HEIGHT 1080
 
 # define FOV 0.8
 # define MS 0.08
@@ -179,8 +179,7 @@ int					is_str_num(char *str);
 int					tab_size(char **tab);
 int					is_valid_color_tab(char **tab);
 int					check_datas(t_parsing *data);
-int					check_textures_orientation(t_parsing *data, char *line,
-						int *data_infos);
+int					split_values(t_parsing *data, char *line, int *data_infos);
 int					check_empty_line(char *str);
 void				printtab(char **tab);
 int					check_map_content(t_parsing *data);
@@ -211,6 +210,7 @@ char				**ft_freetab(char **tab, int is_malloc);
 void				free_parsing(t_parsing *data);
 void				free_all(t_mlx *vars);
 void				free_color_list(t_color **lst);
+void				free_all_mlx_fail(t_mlx *vars);
 
 /** EXIT */
 int					exit_game(t_mlx *vars);

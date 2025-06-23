@@ -56,7 +56,6 @@ int	update(t_mlx *vars)
 
 void	setup_hooks(t_mlx *vars)
 {
-	vars->keys = malloc(sizeof(t_keys));
 	if (!vars->keys)
 		exit_code(1, vars);
 	vars->keys->w = 0;

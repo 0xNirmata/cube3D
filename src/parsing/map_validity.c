@@ -43,11 +43,14 @@ static int	open_map_file(t_parsing *data, char *file)
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 	{
-		printf(BRED "[MAP FILE]: %s\n" RESET, strerror(errno));
+		printf(BRED "[ERROR MAP FILE]: %s\n" RESET, strerror(errno));
 		return (0);
 	}
 	if (!fill_datas(data, fd, 0))
+	{
+		printf(BRED "[ERROR] Invalid stuff inside parsing !\n" RESET);
 		return (0);
+	}
 	close(fd);
 	return (1);
 }
@@ -86,7 +89,7 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 	}
 	if (!check_map_content(data))
 	{
-		printf(BRED "INVALID MAP !\n" RESET);
+		printf(BRED "[ERROR] INVALID MAP !\n" RESET);
 		return (0);
 	}
 	return (1);

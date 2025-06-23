@@ -59,7 +59,7 @@ int	check_datas(t_parsing *data)
 {
 	if (!check_textures_files(data))
 	{
-		printf("texture files are invalid\n");
+		printf("[ERROR] texture files are invalid\n");
 		return (0);
 	}
 	if (!check_fc_colors(data))

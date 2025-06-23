@@ -75,6 +75,7 @@ static void	allocate_structures(t_mlx **vars, t_parsing *parsing)
 {
 	*vars = (t_mlx *)smalloc(*vars, sizeof(t_mlx));
 	(*vars)->walls = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->walls->img = NULL;
 	(*vars)->wp1 = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->wp2 = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->wp3 = (t_img *)smalloc(*vars, sizeof(t_img));
@@ -88,6 +89,7 @@ static void	allocate_structures(t_mlx **vars, t_parsing *parsing)
 	(*vars)->parsing->so_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->ea_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
 	(*vars)->parsing->we_texture.img = (t_img *)smalloc(*vars, sizeof(t_img));
+	(*vars)->keys = malloc(sizeof(t_keys));
 	(*vars)->last_fps_str = NULL;
 }
 

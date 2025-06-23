@@ -88,7 +88,8 @@ int	is_str_num_player(char *str, t_parsing *data)
 					data->spawn_orientation = str[i];
 			}
 			else
-				return (printf("illegal char inside map -> '%c'\n", str[i]), 0);
+				return (printf("[ERROR] illegal char inside map -> '%c'\n",
+						str[i]), 0);
 		}
 		i++;
 	}
@@ -110,8 +111,7 @@ int	check_char_in_map(char **tab)
 				&& tab[i][j] != 'W' && tab[i][j] != '1' && tab[i][j] != '0'
 				&& tab[i][j] != ' ' && tab[i][j] != '\n')
 			{
-				printf(BRED "FOUND INVALID CHAR INSIDE MAP (%c)!\n" RESET,
-					tab[i][j]);
+				printf(BRED "[ERROR] FOUND INVALID CHAR INSIDE MAP!\n" RESET);
 				return (0);
 			}
 			j++;

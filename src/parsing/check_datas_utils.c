@@ -43,7 +43,7 @@ int	is_valid_color_tab(char **tab)
 		value = ft_atoi(tab[i]);
 		if (value < 0 || value > 255)
 		{
-			printf(BRED "RGB value must be > 0 and < 255!\n" RESET);
+			printf(BRED "[ERROR] RGB value must be > 0 and < 255!\n" RESET);
 			return (0);
 		}
 		i++;
