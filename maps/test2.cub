@@ -1,6 +1,6 @@
 SO ./textures/wall1.xpm
 WE ./textures/wall3.xpm
-EA ./textures/wall_vegetal.xpm
+EA ./textures/wall_vegetal.xpm                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
 NO ./textures/wall5.xpm
 
 F 0,50,0

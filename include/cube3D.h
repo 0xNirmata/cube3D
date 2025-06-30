@@ -189,11 +189,12 @@ int					count_char(char **tab, char c);
 int					is_str_num_player(char *str, t_parsing *data);
 int					check_char_in_map(char **tab);
 unsigned int		rgb_to_hex(int r, int g, int b);
-int					fill_colors_table(int fd, t_texture *tex);
+int					fill_colors_table(int fd, t_texture *tex, char *path);
 unsigned int		str_to_ulong(char *str, char *hextab);
 void				define_map_borders(t_parsing *data);
 int					fill_xpm_infos(t_list *list, t_texture *tex);
 void				split_every_cpp(char *str, t_texture *tex, int y);
+int					check_file_extension(char *str, char *ext);
 
 /* RENDER */
 int					render_frame(t_mlx *vars);

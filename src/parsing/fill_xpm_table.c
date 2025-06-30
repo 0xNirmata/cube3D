@@ -87,13 +87,13 @@ int	fill_color_struct(t_list *list, t_texture *tex)
 	return (1);
 }
 
-int	fill_colors_table(int fd, t_texture *tex)
+int	fill_colors_table(int fd, t_texture *tex, char *path)
 {
 	char	*line;
 	t_list	*list;
 
 	list = NULL;
-	if (fd < 0)
+	if (fd < 0 || !check_file_extension(path, ".xpm"))
 		return (0);
 	while (1)
 	{

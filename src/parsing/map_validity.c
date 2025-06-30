@@ -1,22 +1,34 @@
 #include "cube3D.h"
 
-void	print_datas(t_parsing *data)
-{
-	int	i;
+// void	print_datas(t_parsing *data)
+// {
+// 	int	i;
 
-	printf("NO -> %s", data->no);
-	printf("SO -> %s", data->so);
-	printf("EA -> %s", data->ea);
-	printf("WE -> %s", data->we);
-	printf("F -> %s", data->f);
-	printf("C -> %s", data->c);
-	i = 0;
-	while (data->map[i])
-	{
-		printf("%s", data->map[i]);
-		i++;
-	}
-	printf("\n");
+// 	printf("NO -> %s", data->no);
+// 	printf("SO -> %s", data->so);
+// 	printf("EA -> %s", data->ea);
+// 	printf("WE -> %s", data->we);
+// 	printf("F -> %s", data->f);
+// 	printf("C -> %s", data->c);
+// 	i = 0;
+// 	while (data->map[i])
+// 	{
+// 		printf("%s", data->map[i]);
+// 		i++;
+// 	}
+// 	printf("\n");
+// }
+
+int	check_file_extension(char *str, char *ext)
+{
+	char	*loc;
+
+	loc = ft_strrchr(str, '.');
+	if (!loc)
+		return (0);
+	if (ft_strcmp(loc, ext) == 0)
+		return (1);
+	return (0);
 }
 
 void	init_datas(t_parsing *data)
@@ -55,18 +67,6 @@ static int	open_map_file(t_parsing *data, char *file)
 	return (1);
 }
 
-int	check_file_extension(char *str)
-{
-	char	*loc;
-
-	loc = ft_strrchr(str, '.');
-	if (!loc)
-		return (0);
-	if (ft_strcmp(loc, ".cub") == 0)
-		return (1);
-	return (0);
-}
-
 int	verify_parsing(int argc, char **argv, t_parsing *data)
 {
 	init_datas(data);
@@ -75,7 +75,7 @@ int	verify_parsing(int argc, char **argv, t_parsing *data)
 		printf(BRED "[ERROR] usage: ./Cube3D maps/test.cub\n" RESET);
 		return (0);
 	}
-	if (!check_file_extension(argv[1]))
+	if (!check_file_extension(argv[1], ".cub"))
 	{
 		printf(BRED "[ERROR] Map file must be have a .cub extension\n" RESET);
 		return (0);
