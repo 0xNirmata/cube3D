@@ -28,5 +28,6 @@ cmake_install.cmake
 
 *.log
 
-# Customize Executable Makefile
-cube3D
+# Executable and MiniLibX clone
+/cub3D
+/minilibx-linux/
